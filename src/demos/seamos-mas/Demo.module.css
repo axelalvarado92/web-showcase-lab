@@ -122,9 +122,24 @@
   pointer-events: none;
 }
 
-.people {
+/* CIUDADES — VARIANTES DE PRUEBA */
+
+.cityVariant {
   position: absolute;
   z-index: 2;
+  bottom: 0;
+  left: 50%;
+  width: min(150vw, 2000px);
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+  transform: translateX(-50%);
+  pointer-events: none;
+}
+
+.people {
+  position: absolute;
+  z-index: 3;
   bottom: 0;
   left: 0;
   right: 0;
@@ -141,7 +156,7 @@
 
 .flowers {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   bottom: 0;
   left: 0;                  /* antes left:50% + translateX(-50%) */
   width: 100%;
@@ -163,7 +178,7 @@
 
 .signs {
   position: absolute;
-  z-index: 4;
+  z-index: 5;
   top: 9%;
   left: 50%;
   display: grid;

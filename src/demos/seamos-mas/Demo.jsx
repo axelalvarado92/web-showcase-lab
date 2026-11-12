@@ -84,7 +84,7 @@ function Demo() {
           scrollTrigger: {
             trigger: experienceRef.current,
             start: 'top top',
-            end: '+=650%',
+            end: '+=700%',
             scrub: 1,
             pin: true,
             anticipatePin: 1,
@@ -110,10 +110,41 @@ function Demo() {
           },
           {
             yPercent: 0,
-            duration: 1,
+            duration: 2,
             ease: 'none',
           },
-          0,
+          0.8,
+        )
+
+        transition.fromTo(
+          `.${styles.cityVariant}`,
+          {
+            yPercent: 100,
+            autoAlpha: 0,
+          },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 2.5,
+            ease: 'none',
+          },
+          1,
+        )
+
+        // Las ciudades aparecen después de las flores.
+        transition.fromTo(
+          `.${styles.cityVariants}`,
+          {
+            yPercent: 100,
+            autoAlpha: 0,
+          },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            duration: 2.0,
+            ease: 'power1.out',
+          },
+          1,
         )
   
         // Personas: solo yPercent (sin xPercent)
@@ -121,7 +152,7 @@ function Demo() {
           `.${styles.people}`,
           { yPercent: 100 },
           { yPercent: 0, duration: 2.2, ease: 'none' },
-          0.8,
+          3.5,
         )
   
         // El título se deforma y retrocede en profundidad.
@@ -136,31 +167,35 @@ function Demo() {
           0,
         )
   
-        // Referencias a los tres carteles.
-        const signs = [
-          `.${styles.signCenter}`,
-          `.${styles.signLeft}`,
-          `.${styles.signRight}`,
-        ]
-  
-        // Estado inicial de los carteles.
-        // Entrada secuencial: centro, izquierda y derecha.
+        // Primero aparece el cartel central
         transition.fromTo(
-          signs,
-          {
-            yPercent: 80,
-            autoAlpha: 0,
-            scale: 0.92,
-          },
+          `.${styles.signCenter}`,
+          { yPercent: 80, autoAlpha: 0, scale: 0.92 },
           {
             yPercent: 0,
             autoAlpha: 1,
             scale: 0.85,
             duration: 1,
-            stagger: 0.70,
             ease: 'power1.out',
           },
           1.15,
+        )
+        
+        // Después aparecen juntos los dos carteles laterales
+        transition.fromTo(
+          [
+            `.${styles.signLeft}`,
+            `.${styles.signRight}`,
+          ],
+          { yPercent: 80, autoAlpha: 0, scale: 0.92 },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            scale: 0.85,
+            duration: 1,
+            ease: 'power1.out',
+          },
+          1.80,
         )
       },
     )
@@ -240,7 +275,15 @@ function Demo() {
               video.play()
             }}
           />
-
+        
+          {/* CIUDADES — VARIANTES PARA COMPARACIÓN */}
+          <img
+            className={styles.cityVariant}
+            src={`${ASSETS}/ciudad02.png`}
+            alt=""
+            aria-hidden="true"
+          />
+          
           {/* PERSONAS */}
           <img
             className={styles.people}
