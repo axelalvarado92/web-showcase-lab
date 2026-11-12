@@ -39,104 +39,138 @@ function Demo() {
     }
   }, [])
 
+  
+  
   useLayoutEffect(() => {
-    const context = gsap.context(() => {
-      const media = gsap.matchMedia()
+    const media = gsap.matchMedia()
+  
+    media.add(
+      '(prefers-reduced-motion: no-preference)',
+      () => {
+        // Aparición inicial del título.
+        const intro = gsap.timeline({
+          defaults: {
+            ease: 'power3.out',
+          },
+        })
+  
+        intro.fromTo(
+          '.hero-line',
+          {
+            yPercent: 110,
+            opacity: 0,
+          },
+          {
+            yPercent: 0,
+            opacity: 1,
+            duration: 0.9,
+            stagger: 0.25,
+          },
+        )
+  
+        intro.to(
+          titleRef.current,
+          {
+            scale: 0.82,
+            z: -120,
+            duration: 0.8,
+            ease: 'power2.inOut',
+          },
+          '+=0.01',
+        )
+  
+        // Transición entre las dos escenas.
+        const transition = gsap.timeline({
+          scrollTrigger: {
+            trigger: experienceRef.current,
+            start: 'top top',
+            end: '+=650%',
+            scrub: 1,
+            pin: true,
+            anticipatePin: 1,
+          },
+        })
+  
+        // El telón completo se desplaza hacia arriba.
+        transition.to(
+          curtainRef.current,
+          {
+            yPercent: -100,
+            duration: 1.6,
+            ease: 'none',
+          },
+          0,
+        )
+  
+        // Primero aparece el pasto y las flores.
+        transition.fromTo(
+          `.${styles.flowers}`,
+          {
+            yPercent: 100,
+          },
+          {
+            yPercent: 0,
+            duration: 1,
+            ease: 'none',
+          },
+          0,
+        )
+  
+        // Personas: solo yPercent (sin xPercent)
+        transition.fromTo(
+          `.${styles.people}`,
+          { yPercent: 100 },
+          { yPercent: 0, duration: 2.2, ease: 'none' },
+          0.8,
+        )
+  
+        // El título se deforma y retrocede en profundidad.
+        transition.to(
+          titleStretchRef.current,
+          {
+            scaleY: 1.27,
+            duration: 1,
+            ease: 'none',
+            transformOrigin: '50% 50%',
+          },
+          0,
+        )
+  
+        // Referencias a los tres carteles.
+        const signs = [
+          `.${styles.signCenter}`,
+          `.${styles.signLeft}`,
+          `.${styles.signRight}`,
+        ]
+  
+        // Estado inicial de los carteles.
+        // Entrada secuencial: centro, izquierda y derecha.
+        transition.fromTo(
+          signs,
+          {
+            yPercent: 80,
+            autoAlpha: 0,
+            scale: 0.92,
+          },
+          {
+            yPercent: 0,
+            autoAlpha: 1,
+            scale: 0.85,
+            duration: 1,
+            stagger: 0.70,
+            ease: 'power1.out',
+          },
+          1.15,
+        )
+      },
+    )
+  
+    // Limpieza de matchMedia al revertir el context.
+    return () => media.revert()
+  }, experienceRef)
+  
 
-      media.add(
-        '(prefers-reduced-motion: no-preference)',
-        () => {
-          // Aparición inicial del título.
-          const intro = gsap.timeline({
-            defaults: {
-              ease: 'power3.out',
-            },
-          })
 
-          intro.fromTo(
-            '.hero-line',
-            {
-              yPercent: 110,
-              opacity: 0,
-            },
-            {
-              yPercent: 0,
-              opacity: 1,
-              duration: 0.9,
-              stagger: 0.25,
-            },
-          )
-
-          intro.to(
-            titleRef.current,
-            {
-              scale: 0.82,
-              z: -120,
-              duration: 0.8,
-              ease: 'power2.inOut',
-            },
-            '+=0.01',
-          )
-
-          // Transición entre las dos escenas.
-          const transition = gsap.timeline({
-            scrollTrigger: {
-              trigger: experienceRef.current,
-              start: 'top top',
-              end: '+=250%',
-              scrub: 1,
-              pin: true,
-              anticipatePin: 1,
-            },
-          })
-
-          // El telón completo se desplaza hacia arriba.
-          transition.to(
-            curtainRef.current,
-            {
-              yPercent: -100,
-              duration: 1.6,
-              ease: 'none',
-            },
-            0,
-          )
-
-          // Las personas ascienden más lentamente que el telón.
-          transition.to(
-            `.${styles.people}`,
-            {
-              yPercent: -100,
-              duration: 3,
-              ease: 'none',
-            },
-            0,
-          )
-
-          // El título se deforma y retrocede en profundidad.
-          transition.to(
-            titleStretchRef.current,
-            {
-              scaleY: 1.20,
-              duration: 1,
-              ease: 'none',
-              transformOrigin: '50% 50%',
-            },
-            0,
-          )
-
-          return () => {
-            intro.kill()
-            transition.scrollTrigger?.kill()
-            transition.kill()
-          }
-        },
-      )
-
-      return () => media.revert()
-    }, experienceRef)
-
-    return () => context.revert()
-  }, [])
 
   return (
     <main className={styles.demo}>
@@ -188,12 +222,57 @@ function Demo() {
 
         {/* ESCENA 2: queda debajo del telón */}
         <section className={styles.sceneTwo} aria-label="Segunda escena">
+
+          {/* VIDEO AMBIENTAL — PÁJAROS */}
+          <video
+            className={styles.skyVideo}
+            src={`${ASSETS}/videos/pajaros01-web.mp4`}
+            autoPlay
+            muted
+            playsInline
+            aria-hidden="true"
+            onLoadedMetadata={(event) => {
+              event.currentTarget.currentTime = 2
+            }}
+            onEnded={(event) => {
+              const video = event.currentTarget
+              video.currentTime = 3
+              video.play()
+            }}
+          />
+
+          {/* PERSONAS */}
           <img
             className={styles.people}
             src={`${ASSETS}/recursos-04.png`}
             alt="Grupo de personas"
+            width="2531"
+            height="1144"
           />
 
+          {/* PASTO Y FLORES */}
+          <img
+            className={styles.flowers}
+            src={`${ASSETS}/flores.png`}
+            alt=""
+            aria-hidden="true"
+          />
+        
+          {/* CARTELES */}
+          <div className={styles.signs}>
+            <div className={`${styles.sign} ${styles.signLeft}`}>
+              <span>Habilidades blandas</span>
+            </div>
+        
+            <div className={`${styles.sign} ${styles.signCenter}`}>
+              <span>Productividad digital y análisis de datos</span>
+            </div>
+        
+            <div className={`${styles.sign} ${styles.signRight}`}>
+              <span>Normativas</span>
+            </div>
+          </div>
+        
           {/* Aquí incorporaremos el nuevo fondo y el pasto. */}
         </section>
 
