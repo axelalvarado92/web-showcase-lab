@@ -442,11 +442,23 @@ function Demo() {
           routeProgress,
           {
             value: 1,
-            duration: 6.1,
+            
+            duration: () => {
+              const viewportHeight = sceneFiveRef.current.clientHeight
+              const originalTravelDistance = viewportHeight * 6
+              const currentTravelDistance =
+                mapJourneyRef.current.offsetHeight - viewportHeight
+
+              return (
+                6 *
+                (currentTravelDistance / originalTravelDistance)
+              )
+            },
+
             ease: 'none',
             onUpdate: updateMapMarker,
           },
-          13.3,
+          13,
         )       
       },
     )
@@ -769,6 +781,90 @@ function Demo() {
                 </g>
               </svg>
             </div>
+           
+            {/* FOOTER: CONTINUIDAD DE LA ESCENA 5 */}
+            <footer className={styles.footer} id="contacto">
+              <div className={styles.footerHeader}>
+                <img
+                  className={styles.footerLogo}
+                  src={`${ASSETS}/logo.png`}
+                  alt="Seamos Más"
+                />
+                <h2 className={styles.footerSlogan}>
+                  IMPULSAMOS EL TALENTO. POTENCIAMOS ORGANIZACIONES.
+                </h2>
+              </div>
+
+              <div className={styles.footerContent}>
+                <section className={styles.footerAbout}>
+                  <h3>SOBRE NOSOTROS</h3>
+                  <p>
+                    Somos una solución integral de capacitación empresarial.
+                    Ofrecemos cursos presenciales y online con metodologías
+                    innovadoras y contenidos personalizados. Potenciamos el
+                    talento y el desarrollo organizacional de nuestros clientes.
+                  </p>
+                </section>
+
+                <section className={styles.footerContact}>
+                  <h3>CONTACTO</h3>
+
+                  <a
+                    className={styles.footerContactItem}
+                    href="https://www.google.com/maps/search/?api=1&query=Sotomayor+575+oficina+1303+Iquique+Chile"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z" />
+                      <circle cx="12" cy="10" r="2.5" />
+                    </svg>
+                    <span>Sotomayor 575, oficina 1303, Iquique, Chile.</span>
+                  </a>
+
+                  <a
+                    className={styles.footerContactItem}
+                    href="tel:+56953768383"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M22 16.9v3a2 2 0 0 1-2.2 2A19.8 19.8 0 0 1 11.2 19a19.4 19.4 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.2-1.3a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.8 2.1Z" />
+                    </svg>
+                    <span>+56 9 5376 8383</span>
+                  </a>
+
+                  <a
+                    className={styles.footerContactItem}
+                    href="mailto:contacto@seamosmas.cl"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <rect x="3" y="5" width="18" height="14" rx="2" />
+                      <path d="m3 7 9 6 9-6" />
+                    </svg>
+                    <span>contacto@seamosmas.cl</span>
+                  </a>
+
+                  <a
+                    className={styles.footerContactItem}
+                    href="https://wa.me/56953768383"
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      <path d="M20.5 11.5a8.5 8.5 0 0 1-12.6 7.4L3 20l1.2-4.7a8.5 8.5 0 1 1 16.3-3.8Z" />
+                      <path d="M8.5 8.5c.4 2.5 2.5 4.6 5 5" />
+                    </svg>
+                    <span>Escribinos por WhatsApp</span>
+                  </a>
+                </section>
+              </div>
+
+              <div className={styles.footerBottom}>
+                <p>
+                  © Seamos Más · 2024 · Todos los derechos reservados.
+                </p>
+              </div>
+            </footer>
+
           </div>
         </section>
 
