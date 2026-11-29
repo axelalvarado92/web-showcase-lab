@@ -6,27 +6,11 @@ const VIEW_BOX = '450 0 162.5365 708.72205'
 
 function createSmoothPath(points) {
   if (points.length === 0) return ''
-  if (points.length === 1) return `M ${points[0].x} ${points[0].y}`
 
   let path = `M ${points[0].x} ${points[0].y}`
 
-  for (let i = 0; i < points.length - 1; i++) {
-    const previous = points[i - 1] || points[i]
-    const current = points[i]
-    const next = points[i + 1]
-    const following = points[i + 2] || next
-
-    const cp1 = {
-      x: current.x + (next.x - previous.x) / 6,
-      y: current.y + (next.y - previous.y) / 6,
-    }
-
-    const cp2 = {
-      x: next.x - (following.x - current.x) / 6,
-      y: next.y - (following.y - current.y) / 6,
-    }
-
-    path += ` C ${cp1.x} ${cp1.y}, ${cp2.x} ${cp2.y}, ${next.x} ${next.y}`
+  for (let i = 1; i < points.length; i++) {
+    path += ` L ${points[i].x} ${points[i].y}`
   }
 
   return path
@@ -123,9 +107,13 @@ function RouteEditor() {
 
   async function copyPath() {
     if (!pathD) return
-
+  
+    const formattedPath = pathD
+      .replace(/\s+L\s+/g, '\n  L ')
+      .replace(/\s+C\s+/g, '\n  C ')
+  
     try {
-      await navigator.clipboard.writeText(pathD)
+      await navigator.clipboard.writeText(formattedPath)
       setCopied(true)
       window.setTimeout(() => setCopied(false), 1800)
     } catch {
