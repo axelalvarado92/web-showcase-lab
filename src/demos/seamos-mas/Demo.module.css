@@ -673,8 +673,8 @@
   max-width: 240px;
   padding: 0.9rem 1.4rem;
   border-radius: 8px;
-  background: rgba(255, 255, 255, 0.97);
-  color: #292929;
+  background: #d6541c;
+  color: #fff;
   font-family: 'Poppins', sans-serif;
   font-size: 1.3rem;
   font-weight: 600;
@@ -696,12 +696,12 @@
 
 .zoneSouth {
   top: 53%;
-  left: -25%;
+  left: -15%;
 }
 
 .zoneAustral {
   top: 76%;
-  right: -35%;
+  right: -20%;
 }
 
 @media (max-width: 767px) {
