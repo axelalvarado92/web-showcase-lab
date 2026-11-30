@@ -412,9 +412,9 @@
   }
 
   .people {
-    left: -23%;
+    left: -15%;
     right: 5%;
-    height: 50.2svh;
+    height: 45.2svh;
     width: auto;
     max-width: none;
     max-height: none;
@@ -423,10 +423,6 @@
 
   .background {
     object-position: center bottom;
-  }
-
-  .mapArtwork {
-    height: 310.25svh;
   }
 
   .cityVariant {
@@ -618,6 +614,11 @@
   height: 365svh;
   aspect-ratio: 162.5365 / 708.72205;
   margin-top: 30svh;
+}
+@media (max-width: 767px) {
+  .mapArtwork {
+    height: 221.94svh;
+  }
 }
 
 .chileSilhouette,
