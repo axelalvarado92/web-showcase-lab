@@ -22,13 +22,14 @@ function Demo() {
   const mapJourneyRef = useRef(null)
 
   const [headerVisible, setHeaderVisible] = useState(true)
+
   useEffect(() => {
     const image = new Image()
-    image.src = `${ASSETS}/grupo.png`
+  
+    image.src = `${ASSETS}/grupo-optimizado.webp`
   
     image.decode().catch(() => {
-      // Si decode no está disponible o falla, el navegador
-      // igualmente puede cargar la imagen cuando se necesite.
+      // El navegador podrá mostrarla cuando termine de cargar.
     })
   }, [])
 
@@ -458,7 +459,7 @@ function Demo() {
             ease: 'none',
             onUpdate: updateMapMarker,
           },
-          13,
+          13.8,
         )       
       },
     )
@@ -539,7 +540,7 @@ function Demo() {
           {/* CIUDADES — VARIANTES PARA COMPARACIÓN */}
           <img
             className={styles.cityVariant}
-            src={`${ASSETS}/ciudad02.png`}
+            src={`${ASSETS}/ciudad02-optimizado.webp`}
             alt=""
             aria-hidden="true"
           />
@@ -547,7 +548,7 @@ function Demo() {
           {/* PERSONAS */}
           <img
             className={styles.people}
-            src={`${ASSETS}/recursos-04.png`}
+            src={`${ASSETS}/recursos-04-optimizado.webp`}
             alt="Grupo de personas"
             width="2531"
             height="1144"
@@ -556,7 +557,7 @@ function Demo() {
           {/* PASTO Y FLORES */}
           <img
             className={styles.flowers}
-            src={`${ASSETS}/flores.png`}
+            src={`${ASSETS}/flores-optimizado.webp`}
             alt=""
             aria-hidden="true"
           />
@@ -603,8 +604,9 @@ function Demo() {
         >
           <img
             className={styles.groupImage}
-            src={`${ASSETS}/grupo.png`}
+            src={`${ASSETS}/grupo-optimizado.webp`}
             alt=""
+            decoding="async"
           />
         </section>
 

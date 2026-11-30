@@ -132,6 +132,7 @@
   width: min(150vw, 2000px);
   height: auto;
   max-height: none;
+  max-width: none;
   object-fit: contain;
   transform: translateX(-50%);
   pointer-events: none;
@@ -264,18 +265,26 @@
   .signs {
     top: 5%;
     grid-template-columns: 1fr;
-    gap: 0.65rem;
+    gap: 0.1rem;
     width: min(82%, 380px);
   }
-
+  
   .sign {
     min-height: 65px;
-    padding: 0.8rem 1rem;
-    font-size: clamp(1.1rem, 5vw, 1.5rem);
+    padding: 0;
   }
-
+  
   .signCenter {
     min-height: 75px;
+  }
+  
+  .signSurface {
+    padding: 0.5rem 0.75rem;
+    scale: 0.8;
+  }
+
+  .cityVariant {
+    width: 172.5vw;
   }
 }
 
@@ -335,7 +344,7 @@
   align-items: center;
   margin: 0;
   font-family: var(--font-display);
-  font-size: clamp(1rem, 8cqw, 8rem);
+  font-size: clamp(1rem, 7.2cqw, 7.2rem);
   font-weight: 400;
   line-height: 1.08;
   letter-spacing: 0.01em;
@@ -403,14 +412,25 @@
   }
 
   .people {
-    height: 48svh;
+    left: -23%;
+    right: 5%;
+    height: 55.2svh;
     width: auto;
-    max-width: 100%;
+    max-width: none;
     max-height: none;
+
   }
 
   .background {
     object-position: center bottom;
+  }
+
+  .mapArtwork {
+    height: 310.25svh;
+  }
+  
+  .mapTitle {
+    font-size: 1rem;
   }
 }
 
@@ -564,7 +584,6 @@
   gap: 1rem;
   width: 100%;
   height: auto;
-  min-height: 700svh;
   flex-shrink: 0;
   padding: 1rem 1rem 0;
   overflow: visible;
@@ -589,9 +608,9 @@
 
 .mapArtwork {
   position: relative;
-  left: -16%;
+  left: -12%;
   flex-shrink: 0;
-  height: 580svh;
+  height: 365svh;
   aspect-ratio: 162.5365 / 708.72205;
   margin-top: 30svh;
 }
@@ -651,7 +670,7 @@
   justify-content: space-between;
 
   width: calc(100% + 2rem);
-  min-height: 125svh;
+  min-height: 109svh;
 
   margin-top: 4rem;
   margin-left: -1rem;
@@ -776,7 +795,7 @@
 @media (max-width: 767px) {
   .footer {
     width: calc(100% + 1.5rem);
-    min-height: 125svh;
+    min-height: 109svh;
 
     margin: 3rem -0.75rem 0;
     padding: 1.25rem 1.5rem 1.5rem;
@@ -846,7 +865,6 @@
   .mapJourney {
     padding: 0.75rem 0.75rem 0;
   }
-
 
   .groupImage {
     transform: none;
