@@ -443,70 +443,69 @@ function Demo() {
           routeProgress,
           {
             value: 1,
-            
+        
             duration: () => {
+              if (window.matchMedia('(max-width: 767px)').matches) {
+                return 5
+              }
+        
               const viewportHeight = sceneFiveRef.current.clientHeight
               const originalTravelDistance = viewportHeight * 6
               const currentTravelDistance =
                 mapJourneyRef.current.offsetHeight - viewportHeight
-
-              return (
-                6 *
-                (currentTravelDistance / originalTravelDistance)
-              )
+        
+              return 6 * (currentTravelDistance / originalTravelDistance)
             },
-
+        
             ease: 'none',
             onUpdate: updateMapMarker,
           },
-          13.8,
+          window.matchMedia('(max-width: 767px)').matches ? 13.6 : 13.8,
         )
         // Aparición progresiva de las zonas geográficas.
-        if (window.matchMedia('(min-width: 768px)').matches) {
-          const mapArtwork = mapRouteRef.current.closest(
-            `.${styles.mapArtwork}`,
+        const mapArtwork = mapRouteRef.current.closest(
+          `.${styles.mapArtwork}`,
+        )
+        
+        const zones = gsap.utils.toArray(
+          mapArtwork.querySelectorAll(`.${styles.mapZone}`),
+        )
+        
+        const viewportHeight = sceneFiveRef.current.clientHeight
+        const travelDistance =
+          mapJourneyRef.current.offsetHeight - viewportHeight
+        
+        zones.forEach((zone) => {
+          const zonePosition =
+            mapArtwork.offsetTop + zone.offsetTop
+        
+          const revealPosition =
+            Math.max(0, zonePosition - viewportHeight * 0.78)
+        
+          const progress = Math.min(
+            1,
+            revealPosition / travelDistance,
           )
         
-          const zones = gsap.utils.toArray(
-            mapArtwork.querySelectorAll(`.${styles.mapZone}`),
+          const revealTime = 13.6 + progress * 6.1
+        
+          transition.fromTo(
+            zone,
+            {
+              autoAlpha: 0,
+              y: 18,
+              scale: 0.92,
+            },
+            {
+              autoAlpha: 1,
+              y: 0,
+              scale: 1,
+              duration: 0.7,
+              ease: 'back.out(1.7)',
+            },
+            revealTime,
           )
-        
-          const viewportHeight = sceneFiveRef.current.clientHeight
-          const travelDistance =
-            mapJourneyRef.current.offsetHeight - viewportHeight
-        
-          zones.forEach((zone) => {
-            const zonePosition =
-              mapArtwork.offsetTop + zone.offsetTop
-        
-            const revealPosition =
-              Math.max(0, zonePosition - viewportHeight * 0.78)
-        
-            const progress = Math.min(
-              1,
-              revealPosition / travelDistance,
-            )
-        
-            const revealTime = 13.6 + progress * 6.1
-        
-            transition.fromTo(
-              zone,
-              {
-                autoAlpha: 0,
-                y: 18,
-                scale: 0.92,
-              },
-              {
-                autoAlpha: 1,
-                y: 0,
-                scale: 1,
-                duration: 0.7,
-                ease: 'back.out(1.7)',
-              },
-              revealTime,
-            )
-          })
-        }       
+        })      
       },
     )
   
