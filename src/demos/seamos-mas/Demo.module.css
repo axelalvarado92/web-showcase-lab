@@ -414,7 +414,7 @@
   .people {
     left: -23%;
     right: 5%;
-    height: 55.2svh;
+    height: 50.2svh;
     width: auto;
     max-width: none;
     max-height: none;
@@ -428,9 +428,9 @@
   .mapArtwork {
     height: 310.25svh;
   }
-  
-  .mapTitle {
-    font-size: 1rem;
+
+  .cityVariant {
+    width: 250.5vw;
   }
 }
 
@@ -604,6 +604,11 @@
   line-height: 1.2;
   text-align: center;
   letter-spacing: 0.04em;
+}
+@media (max-width: 767px) {
+  .mapTitle {
+    font-size: 1.50rem;
+  }
 }
 
 .mapArtwork {
