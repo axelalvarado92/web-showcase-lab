@@ -656,11 +656,80 @@
 .mapMarker path {
   fill: none;
   stroke: #fff;
-  stroke-width: 0.5;
+  stroke-width: 0.7;
   stroke-linecap: round;
   stroke-linejoin: round;
   transform: scale(var(--marker-arrow-scale, 1));
   transform-origin: center;
+}
+
+.mapZone {
+  position: absolute;
+  z-index: 3;
+  width: max-content;
+  max-width: 240px;
+  padding: 0.9rem 1.4rem;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.97);
+  color: #292929;
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.14);
+  pointer-events: none;
+}
+
+.zoneNorth {
+  top: 8%;
+  left: -1%;
+}
+
+.zoneCentral {
+  top: 30%;
+  right: -35%;
+}
+
+.zoneSouth {
+  top: 53%;
+  left: -25%;
+}
+
+.zoneAustral {
+  top: 76%;
+  right: -35%;
+}
+
+@media (max-width: 767px) {
+  .mapZone {
+    opacity: 1;
+    visibility: visible;
+    font-size: 0.52rem;
+    padding: 0.36rem 0.56rem;
+    max-width: 130px;
+    border-radius: 5px;
+  }
+
+  .zoneNorth {
+    top: 8%;
+    left: 10%;
+  }
+  
+  .zoneCentral {
+    top: 30%;
+    right: -20%;
+  }
+  
+  .zoneSouth {
+    top: 53%;
+    left: 1%;
+  }
+  
+  .zoneAustral {
+    top: 76%;
+    right: -5%;
+  }
 }
 
 
@@ -843,6 +912,7 @@
   .footerBottom {
     margin-top: auto;
   }
+
 }
 
 

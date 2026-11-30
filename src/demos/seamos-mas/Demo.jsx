@@ -460,7 +460,53 @@ function Demo() {
             onUpdate: updateMapMarker,
           },
           13.8,
-        )       
+        )
+        // Aparición progresiva de las zonas geográficas.
+        if (window.matchMedia('(min-width: 768px)').matches) {
+          const mapArtwork = mapRouteRef.current.closest(
+            `.${styles.mapArtwork}`,
+          )
+        
+          const zones = gsap.utils.toArray(
+            mapArtwork.querySelectorAll(`.${styles.mapZone}`),
+          )
+        
+          const viewportHeight = sceneFiveRef.current.clientHeight
+          const travelDistance =
+            mapJourneyRef.current.offsetHeight - viewportHeight
+        
+          zones.forEach((zone) => {
+            const zonePosition =
+              mapArtwork.offsetTop + zone.offsetTop
+        
+            const revealPosition =
+              Math.max(0, zonePosition - viewportHeight * 0.78)
+        
+            const progress = Math.min(
+              1,
+              revealPosition / travelDistance,
+            )
+        
+            const revealTime = 13.6 + progress * 6.1
+        
+            transition.fromTo(
+              zone,
+              {
+                autoAlpha: 0,
+                y: 18,
+                scale: 0.92,
+              },
+              {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.7,
+                ease: 'back.out(1.7)',
+              },
+              revealTime,
+            )
+          })
+        }       
       },
     )
   
@@ -781,7 +827,23 @@ function Demo() {
                     d="M -0.8 -0.4 L 0 0.6 L 0.8 -0.4"
                   />
                 </g>
-              </svg>
+            </svg>
+
+              <span className={`${styles.mapZone} ${styles.zoneNorth}`}>
+                Zona Norte
+              </span>
+
+              <span className={`${styles.mapZone} ${styles.zoneCentral}`}>
+                Zona Central
+              </span>
+
+              <span className={`${styles.mapZone} ${styles.zoneSouth}`}>
+                Zona Sur
+              </span>
+
+              <span className={`${styles.mapZone} ${styles.zoneAustral}`}>
+                Zona Austral
+              </span>
             </div>
            
             {/* FOOTER: CONTINUIDAD DE LA ESCENA 5 */}
