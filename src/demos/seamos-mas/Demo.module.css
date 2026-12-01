@@ -104,7 +104,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  /* overflow: hidden removed so the sceneTwoTrack (~300svh) is not clipped. */
+  overflow: hidden;
 }
 
 /* FONDO */
@@ -889,42 +889,43 @@
 .sceneTwoTrack {
   display: flex;
   flex-direction: column;
+  width: 100%;
+  will-change: transform;
 }
 
 /* ── Signs Section ─────────────────────────────── */
 .signsSection {
   position: relative;
-  min-height: 100svh;
-  background-color: var(--color-brand);
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  background: var(--color-brand);
 }
 
 /* ── Categories Section ─────────────────────────── */
 .categoriesSection {
-  min-height: 100svh;
-  background: #fff;
+  position: relative;
   display: flex;
   align-items: flex-start;
-  gap: 2rem;
-  padding: 4rem 3rem;
-  box-sizing: border-box;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+  color: var(--color-brand);
+  padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 6vw, 8rem);
+  gap: clamp(2rem, 4vw, 6rem);
 }
 
 .categoriesText {
-  flex: 0 0 320px;
-  /*
-   * position: sticky is declared here for the future GSAP stage where the
-   * grid scrolls past this column. It has no effect in the current animated
-   * context because the GSAP ScrollTrigger pin consumes all scroll events;
-   * no native overflow scroll reaches this element. Activate once the next
-   * stage drives the categoriesGrid independently.
-   */
-  position: sticky;
-  top: 0;
-  padding-top: 3rem;
-  color: var(--color-brand);
+  flex: 0 0 clamp(260px, 35%, 420px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.5rem;
+  align-self: flex-start;
 }
 
 .categoriesTitle {
@@ -943,50 +944,60 @@
   color: var(--color-brand);
 }
 
+.categoriesGridViewport {
+  overflow: hidden;
+  flex: 1 1 auto;
+  min-height: 0;
+  height: 100%;
+}
+
 .categoriesGrid {
-  flex: 1;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
-  gap: 1rem;
-  align-content: start;
-  padding-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1rem, 1.5vw, 1.5rem);
+  width: 100%;
+  will-change: transform;
 }
 
 .categoryCard {
   display: flex;
-  flex-direction: column;
   align-items: center;
-  gap: 0.6rem;
-  padding: 1rem;
-  background: #fafafa;
-  border: 1px solid rgba(0, 0, 0, 0.08);
-  border-radius: 20px;
-  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+  gap: 1.2rem;
+  padding: 1rem 1.4rem;
+  background: #ffffff;
+  border: 1px solid rgba(0,0,0,0.08);
+  border-radius: 18px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  min-width: 0;
 }
 
 .categoryImg {
-  width: 80px;
-  height: 80px;
-  object-fit: cover;
+  width: 72px;
+  height: 72px;
   border-radius: 12px;
+  object-fit: cover;
+  flex-shrink: 0;
 }
 
 .categoryName {
-  font-family: var(--font-navigation);
-  font-size: 0.85rem;
-  text-align: center;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.4vw, 1.3rem);
+  font-weight: 400;
   color: var(--color-brand);
+  line-height: 1.2;
 }
 
 /* ── Metrics Section ────────────────────────────── */
 .metricsSection {
-  min-height: 100svh;
-  background: #fff;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 4rem 3rem;
-  box-sizing: border-box;
+  min-height: 100svh;
+  height: 100svh;
+  overflow: hidden;
+  background: #ffffff;
+  padding: clamp(3rem, 6vw, 6rem) clamp(2rem, 6vw, 8rem);
 }
 
 .metricsBlock {
@@ -1030,18 +1041,22 @@
 @media (max-width: 767px) {
   .categoriesSection {
     flex-direction: column;
-    padding: 2.5rem 1.25rem;
+    height: auto;
+    min-height: 100svh;
+    padding: 3rem 1.25rem;
+    gap: 2rem;
   }
 
   .categoriesText {
-    flex: unset;
-    position: static;
-    padding-top: 0;
+    flex: none;
+    width: 100%;
   }
 
-  .categoriesGrid {
-    padding-top: 1.5rem;
-    grid-template-columns: repeat(2, 1fr);
+  .categoriesGridViewport {
+    width: 100%;
+    height: auto;
+    max-height: 60svh;
+    overflow: hidden;
   }
 
   .metricsBlock {

@@ -28,6 +28,12 @@ function Demo() {
   const mapRouteRef = useRef(null)
   const mapMarkerRef = useRef(null)
   const mapJourneyRef = useRef(null)
+  const sceneTwoTrackRef = useRef(null)
+  const signsSectionRef = useRef(null)
+  const categoriesSectionRef = useRef(null)
+  const categoriesGridRef = useRef(null)
+  const categoriesGridViewportRef = useRef(null)
+  const metricsSectionRef = useRef(null)
 
   const [headerVisible, setHeaderVisible] = useState(true)
 
@@ -163,7 +169,7 @@ function Demo() {
             scrollTrigger: {
               trigger: experienceRef.current,
               start: 'top top',
-              end: '+=2000%',
+              end: '+=2800%',
               scrub: 1,
               pin: true,
               anticipatePin: 1,
@@ -270,20 +276,64 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            6,
+            12.5,
           )
 
-          // La sección de tarjetas se desplaza más lentamente detrás del telón azul.
-          // Se anima .signsSection (100svh) en lugar de .sceneTwo para que
-          // yPercent: -35 equivalga a ~35svh como en la composición original.
+          // ─── SCENE 2: TRACK JOURNEY ───────────────────────────────
+
+          // t=4.4: photographic cards start scrolling up.
+          // Track moves from 0 to -100svh (height of signsSection).
           transition.to(
-            `.${styles.signsSection}`,
+            sceneTwoTrackRef.current,
             {
-              yPercent: -35,
+              y: () => -signsSectionRef.current.offsetHeight,
               duration: 1.6,
               ease: 'none',
             },
-            6,
+            4.4,
+          )
+
+          // t=6.0 → t=9.6: 7 category cards ascend inside the viewport.
+          // Grid moves in negative Y until all cards have been shown.
+          transition.to(
+            categoriesGridRef.current,
+            {
+              y: () => -(
+                categoriesGridRef.current.scrollHeight -
+                categoriesGridViewportRef.current.clientHeight
+              ),
+              duration: 3.6,
+              ease: 'none',
+            },
+            6.0,
+          )
+
+          // t=9.6: track continues up to reveal metricsSection.
+          // Adds the height of categoriesSection to the previous displacement.
+          transition.to(
+            sceneTwoTrackRef.current,
+            {
+              y: () =>
+                -signsSectionRef.current.offsetHeight -
+                categoriesSectionRef.current.offsetHeight,
+              duration: 1.6,
+              ease: 'none',
+            },
+            9.6,
+          )
+
+          // t=11.2: metrics enter with a soft entrance.
+          transition.fromTo(
+            metricsSectionRef.current.querySelectorAll(`.${styles.metricItem}`),
+            { autoAlpha: 0, y: 24 },
+            {
+              autoAlpha: 1,
+              y: 0,
+              duration: 0.6,
+              stagger: 0.15,
+              ease: 'power2.out',
+            },
+            11.2,
           )
 
           // Las líneas comienzan separadas y se acomodan al entrar la escena.
@@ -297,7 +347,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            6,
+            12.5,
           )
           
           // Las letras se iluminan individualmente y en orden.
@@ -309,7 +359,7 @@ function Demo() {
               stagger: 0.045,
               ease: 'none',
             },
-            6.5,
+            13.0,
           )
 
           // La imagen permanece oculta hasta que comienza la transición.
@@ -323,7 +373,7 @@ function Demo() {
           transition.set(
             sceneFourRef.current,
             { opacity: 1 },
-            10.4,
+            16.9,
           )
 
           // ESCENA 4: entrada con zoom out.
@@ -335,7 +385,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            10.4,
+            16.9,
           )
           
           // La imagen se aleja mientras queda descubierta.
@@ -349,7 +399,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            10.4,
+            16.9,
           )
 
           // ESCENA 5: entrada del telón azul y revelado del mapa.
@@ -364,7 +414,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            12,
+            18.5,
           )
           
           // La imagen del equipo se desplaza hacia arriba,
@@ -376,7 +426,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            12,
+            18.5,
           )
 
           // El título y el mapa comienzan a desplazarse
@@ -390,7 +440,7 @@ function Demo() {
               duration: 6.1,
               ease: 'none',
             },
-            13.6,
+            20.1,
           )
           
           // La línea y el marcador avanzan sincronizados.
@@ -415,7 +465,7 @@ function Demo() {
               ease: 'none',
               onUpdate: updateMapMarker,
             },
-            window.matchMedia('(max-width: 767px)').matches ? 13.6 : 13.8,
+            window.matchMedia('(max-width: 767px)').matches ? 20.1 : 20.3,
           )
           // Aparición progresiva de las zonas geográficas.
           const mapArtwork = mapRouteRef.current.closest(
@@ -442,7 +492,7 @@ function Demo() {
               revealPosition / travelDistance,
             )
           
-            const revealTime = 13.6 + progress * 6.1
+            const revealTime = 20.1 + progress * 6.1
           
             transition.fromTo(
               zone,
@@ -536,10 +586,10 @@ function Demo() {
 
         {/* ESCENA 2: queda debajo del telón */}
         <div className={styles.sceneTwo}>
-          <div className={styles.sceneTwoTrack}>
+          <div className={styles.sceneTwoTrack} ref={sceneTwoTrackRef}>
 
             {/* TARJETAS FOTOGRÁFICAS */}
-            <section className={styles.signsSection} aria-label="Tarjetas de habilidades">
+            <section className={styles.signsSection} aria-label="Tarjetas de habilidades" ref={signsSectionRef}>
               <div className={styles.signs}>
 
                 <div className={`${styles.sign} ${styles.signLeft}`}>
@@ -597,12 +647,13 @@ function Demo() {
             </section>
 
             {/* CATEGORÍAS DE FORMACIÓN */}
-            <section className={styles.categoriesSection} aria-label="Áreas de formación">
+            <section className={styles.categoriesSection} aria-label="Áreas de formación" ref={categoriesSectionRef}>
               <div className={styles.categoriesText}>
                 <h2 className={styles.categoriesTitle}>Áreas de formación</h2>
                 <p className={styles.categoriesSubtitle}>Diseñamos programas que combinan teoría y práctica para preparar equipos con las habilidades que el mercado laboral demanda.</p>
               </div>
-              <div className={styles.categoriesGrid}>
+              <div className={styles.categoriesGridViewport} ref={categoriesGridViewportRef}>
+                <div className={styles.categoriesGrid} ref={categoriesGridRef}>
                 <div className={styles.categoryCard}>
                   <img src={`${ASSETS}/aseo.jpg`} alt="Aseo" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Aseo</span>
@@ -632,10 +683,11 @@ function Demo() {
                   <span className={styles.categoryName}>Habilidades blandas</span>
                 </div>
               </div>
+              </div>
             </section>
 
             {/* MÉTRICAS INSTITUCIONALES */}
-            <section className={styles.metricsSection} aria-label="Métricas institucionales">
+            <section className={styles.metricsSection} aria-label="Métricas institucionales" ref={metricsSectionRef}>
               <div className={styles.metricsBlock}>
                 {METRICS.map((m, i) => (
                   <div className={styles.metricItem} key={i}>
