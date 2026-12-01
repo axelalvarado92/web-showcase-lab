@@ -24,6 +24,7 @@ function Demo() {
   const signMotionListRef = useRef([])
   const sceneThreeRef = useRef(null)
   const sceneFourRef = useRef(null)
+  const sceneFourTextRef = useRef(null)
   const sceneFiveRef = useRef(null)
   const mapRouteRef = useRef(null)
   const mapMarkerRef = useRef(null)
@@ -169,7 +170,7 @@ function Demo() {
             scrollTrigger: {
               trigger: experienceRef.current,
               start: 'top top',
-              end: '+=2800%',
+              end: '+=2900%',
               scrub: 1,
               pin: true,
               anticipatePin: 1,
@@ -369,6 +370,13 @@ function Demo() {
             0,
           )
 
+          // Estado inicial del texto de escena 4: fuera del viewport.
+          transition.set(
+            sceneFourTextRef.current,
+            { yPercent: 150 },
+            0,
+          )
+
           // La imagen queda visible detrás del telón azul.
           transition.set(
             sceneFourRef.current,
@@ -402,6 +410,18 @@ function Demo() {
             16.9,
           )
 
+          // ESCENA 4: texto asciende hasta posición central legible.
+          transition.fromTo(
+            sceneFourTextRef.current,
+            { yPercent: 150 },
+            {
+              yPercent: 0,
+              duration: 1.6,
+              ease: 'none',
+            },
+            18.5,
+          )
+
           // ESCENA 5: entrada del telón azul y revelado del mapa.
           // El telón azul asciende desde abajo.
           transition.fromTo(
@@ -414,7 +434,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            18.5,
+            20.1,
           )
           
           // La imagen del equipo se desplaza hacia arriba,
@@ -426,7 +446,18 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            18.5,
+            20.1,
+          )
+
+          // Texto continúa ascendiendo mientras sceneFive lo cubre desde abajo.
+          transition.to(
+            sceneFourTextRef.current,
+            {
+              yPercent: -150,
+              duration: 1.6,
+              ease: 'none',
+            },
+            20.1,
           )
 
           // El título y el mapa comienzan a desplazarse
@@ -440,7 +471,7 @@ function Demo() {
               duration: 6.1,
               ease: 'none',
             },
-            20.1,
+            21.7,
           )
           
           // La línea y el marcador avanzan sincronizados.
@@ -465,7 +496,7 @@ function Demo() {
               ease: 'none',
               onUpdate: updateMapMarker,
             },
-            window.matchMedia('(max-width: 767px)').matches ? 20.1 : 20.3,
+            window.matchMedia('(max-width: 767px)').matches ? 21.7 : 21.9,
           )
           // Aparición progresiva de las zonas geográficas.
           const mapArtwork = mapRouteRef.current.closest(
@@ -492,7 +523,7 @@ function Demo() {
               revealPosition / travelDistance,
             )
           
-            const revealTime = 20.1 + progress * 6.1
+            const revealTime = 21.7 + progress * 6.1
           
             transition.fromTo(
               zone,
@@ -713,6 +744,20 @@ function Demo() {
             alt=""
             decoding="async"
           />
+          <div className={styles.sceneFourText} ref={sceneFourTextRef}>
+            <h2 className={styles.sceneFourTitle}>
+              El poder de las capacitaciones efectivas
+            </h2>
+            <p className={styles.sceneFourParagraph}>
+              Con más de 15 años de experiencia, hemos ayudado a cientos de empresas
+              a alcanzar sus metas. ¿Está listo para llevar su negocio al siguiente nivel?
+            </p>
+            <p className={styles.sceneFourParagraphSecondary}>
+              Contáctenos hoy para una consulta gratuita y descubra cómo podemos
+              personalizar nuestras capacitaciones para satisfacer las necesidades
+              específicas de su empresa.
+            </p>
+          </div>
         </section>
 
         {/* ESCENA 1: telón que se desplaza hacia arriba */}

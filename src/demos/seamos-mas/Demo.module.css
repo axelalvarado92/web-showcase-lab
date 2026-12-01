@@ -1075,3 +1075,58 @@
     border-bottom: none;
   }
 }
+
+/* ESCENA 4 — TEXTO INSTITUCIONAL */
+
+.sceneFourText {
+  position: absolute;
+  z-index: 3;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(90%, 760px);
+  padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.38) 60%, transparent 100%);
+  color: #ffffff;
+  text-align: center;
+  will-change: transform;
+}
+
+.sceneFourTitle {
+  margin: 0 0 1.25rem;
+  font-family: var(--font-display);
+  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.01em;
+}
+
+.sceneFourParagraph {
+  margin: 0 0 1rem;
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  line-height: 1.7;
+  opacity: 0.92;
+}
+
+.sceneFourParagraphSecondary {
+  margin: 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
+  line-height: 1.7;
+  opacity: 0.78;
+}
+
+@media (max-width: 767px) {
+  .sceneFourText {
+    width: 100%;
+    padding: 2rem 1.25rem 2.5rem;
+  }
+
+  .sceneFourTitle {
+    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+  }
+
+  .sceneFourParagraph,
+  .sceneFourParagraphSecondary {
+    font-size: clamp(0.88rem, 3.5vw, 1rem);
+  }
+}
