@@ -105,129 +105,99 @@
   z-index: 1;
   inset: 0;
   overflow: hidden;
-  background: #f3e4ce;
 }
 
-/* VIDEO AMBIENTAL — PÁJAROS */
-.skyVideo {
+/* FONDO */
+
+.sceneBackground {
   position: absolute;
-  z-index: 1;
-  top: 0;
-  left: 0;
+  inset: 0;
   width: 100%;
-  height: 60%;
+  height: 100%;
   object-fit: cover;
-  object-position: center top;
-  mix-blend-mode: multiply;
+  object-position: center;
   pointer-events: none;
 }
 
-/* CIUDADES — VARIANTES DE PRUEBA */
+/* CARTELES DE LA ESCENA 2 */
+/* TARJETAS */
 
-.cityVariant {
+.signs {
   position: absolute;
-  z-index: 2;
-  bottom: 0;
+  z-index: 5;
+  top: 50%;
   left: 50%;
-  width: min(150vw, 2000px);
-  height: auto;
-  max-height: none;
-  max-width: none;
-  object-fit: contain;
-  transform: translateX(-50%);
-  pointer-events: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: center;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  width: min(88%, 1200px);
+  transform: translate(-50%, -50%);
 }
 
-.people {
-  position: absolute;
-  z-index: 3;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin-inline: auto;      /* centrado sin transform */
-  height: min(78svh, 850px);
-  width: auto;
-  max-width: 100%;
-  object-fit: contain;
-  object-position: center bottom;
-  will-change: transform;
-  pointer-events: none;
-  /* sin transform */
+.sign {
+  aspect-ratio: 2 / 3;
+  min-width: 0;
+  will-change: transform, opacity;
 }
 
-.flowers {
-  position: absolute;
-  z-index: 4;
-  bottom: 0;
-  left: 0;                  /* antes left:50% + translateX(-50%) */
+.signSurface {
+  position: relative;
   width: 100%;
-  height: auto;
-  max-width: none;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 18px;
+  background: var(--color-brand);
+  box-shadow: 0 15px 35px rgb(0 0 0 / 15%);
+  transform-style: flat;
   will-change: transform;
-  pointer-events: none;
-  /* sin transform */
+  transition: box-shadow 200ms ease;
 }
 
-/* clases que faltaban */
+.signImage {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 30%;
+}
+
+.signOverlay {
+  position: absolute;
+  inset: 35% 0 0;
+  display: flex;
+  align-items: flex-end;
+  padding: clamp(1rem, 2vw, 1.5rem);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgb(13 76 135 / 35%) 45%,
+    #0d4c87 100%
+  );
+}
+
+.signOverlay h3 {
+  margin: 0;
+  color: #ffffff;
+  font-family: var(--font-display);
+  font-size: clamp(1rem, 1.7vw, 1.65rem);
+  font-weight: 400;
+  line-height: 1.15;
+}
+
 .signLeft,
 .signRight {
   will-change: transform, opacity;
 }
 
-
-/* CARTELES DE LA ESCENA 2 */
-
-.signs {
-  position: absolute;
-  z-index: 5;
-  top: 9%;
-  left: 50%;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  align-items: center;
-  gap: clamp(1rem, 3vw, 3rem);
-  width: min(90%, 1200px);
-  transform: translateX(-50%);
-  perspective: 1000px;
-}
-
-.sign {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  min-height: clamp(100px, 13vw, 165px);
-  will-change: transform, opacity;
-}
-
-.signSurface {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: 100%;
-  min-height: inherit;
-  box-sizing: border-box;
-  padding: clamp(1rem, 2vw, 2rem);
-
-  background: var(--color-brand);
-  border-radius: 4px;
-  box-shadow: 0 12px 30px rgb(0 0 0 / 12%);
-
-  text-align: center;
-  color: #fff;
-  font-family: var(--font-display);
-  font-size: clamp(1.1rem, 2.2vw, 2rem);
-  font-weight: 400;
-  line-height: 1.05;
-
-  transform-style: preserve-3d;
-  will-change: transform;
-
-  transition: box-shadow 200ms ease;
+.signCenter {
+  /* La tarjeta central conserva la misma proporción. */
 }
 
 @media (hover: hover) and (pointer: fine) {
   .signSurface:hover {
-    box-shadow: 0 20px 40px rgb(0 0 0 / 20%);
+    box-shadow: 0 22px 45px rgb(0 0 0 / 22%);
   }
 }
 
@@ -238,56 +208,48 @@
   }
 }
 
-.signCenter {
-  min-height: clamp(120px, 15vw, 185px);
-}
+/* ESCRITORIOS DE POCA ALTURA */
 
-/* Adaptación para escritorios de poca altura */
 @media (min-width: 768px) and (max-height: 600px) {
   .signs {
-    top: 2%;
-    gap: clamp(0.75rem, 2vw, 1.5rem);
+    width: min(78%, 1050px);
   }
 
   .sign {
-    min-height: clamp(130px, 22vh, 160px);
-    padding: 1.1rem 1.3rem;
-    font-size: clamp(2.3rem, 2.2vw, 3rem);
-  }
-
-  .signCenter {
-    min-height: clamp(150px, 26vh, 185px);
+    max-height: 72svh;
   }
 }
 
-/* Adaptación para pantallas pequeñas */
+/* MÓVILES */
+
 @media (max-width: 767px) {
   .signs {
-    top: 5%;
-    grid-template-columns: 1fr;
-    gap: 3rem;
     width: min(82%, 380px);
-  }
-  
-  .sign {
-    min-height: 120px;
-    padding: 0;
-  }
-  
-  .signCenter {
-    min-height: 130px;
-  }
-  
-  .signSurface {
-    padding: 0.75rem 1rem;
-    scale: 1;
-  
-    font-size: clamp(2rem, 5vw, 2.5rem);
-    line-height: 1.1;
+    grid-template-columns: 1fr;
+    gap: 0.8rem;
   }
 
-  .cityVariant {
-    width: 172.5vw;
+  .sign {
+    aspect-ratio: 3.5 / 1;
+  }
+
+  .signImage {
+    object-position: center 35%;
+  }
+
+  .signOverlay {
+    inset: 0;
+    padding: 0.9rem 1.1rem;
+    background: linear-gradient(
+      90deg,
+      rgb(13 76 135 / 95%),
+      rgb(13 76 135 / 35%)
+    );
+  }
+
+  .signOverlay h3 {
+    max-width: 85%;
+    font-size: clamp(1rem, 4vw, 1.3rem);
   }
 }
 
@@ -296,6 +258,7 @@
 
 .curtain {
   position: absolute;
+  isolation: isolate;
   z-index: 2;
   inset: 0;
   overflow: hidden;
@@ -305,8 +268,18 @@
   will-change: transform;
 }
 
+.curtain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.4);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .background {
   position: absolute;
+  opacity: 0.65;
   z-index: 0;
   inset: 0;
   width: 100%;
@@ -314,6 +287,8 @@
   object-fit: cover;
   object-position: center;
   pointer-events: none;
+  filter: blur(2px);
+  transform: scale(1.02);
 }
 
 .titleWrapper {
@@ -352,7 +327,7 @@
   line-height: 1.08;
   letter-spacing: 0.01em;
   text-align: center;
-  color: var(--color-brand);
+  color: #ea9028;
   transform-style: preserve-3d;
   will-change: transform;
 }
@@ -414,23 +389,10 @@
     padding: 0 16px;
   }
 
-  .people {
-    left: -27%;
-    right: 5%;
-    height: 30svh;
-    width: auto;
-    max-width: none;
-    max-height: none;
-
-  }
-
   .background {
     object-position: center bottom;
   }
 
-  .cityVariant {
-    width: 250.5vw;
-  }
 }
 
 /* ACCESIBILIDAD */
@@ -444,7 +406,6 @@
 
   .sceneTwo {
     position: relative;
-    min-height: 100svh;
     order: 2;
   }
 
@@ -461,12 +422,6 @@
 
   .title {
     transform: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .skyVideo {
-    display: none;
   }
 }
 
@@ -927,5 +882,174 @@
   .groupImage {
     object-fit: cover;
     object-position: 57% center;
+  }
+}
+
+/* ── Scene Two Track ───────────────────────────── */
+.sceneTwoTrack {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Signs Section ─────────────────────────────── */
+.signsSection {
+  position: relative;
+  min-height: 100svh;
+  background-color: var(--color-brand);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ── Categories Section ─────────────────────────── */
+.categoriesSection {
+  min-height: 100svh;
+  background: #fff;
+  display: flex;
+  align-items: flex-start;
+  gap: 2rem;
+  padding: 4rem 3rem;
+  box-sizing: border-box;
+}
+
+.categoriesText {
+  flex: 0 0 320px;
+  position: sticky;
+  top: 0;
+  padding-top: 3rem;
+  color: var(--color-brand);
+}
+
+.categoriesTitle {
+  font-family: var(--font-display);
+  font-size: clamp(1.75rem, 3vw, 2.5rem);
+  margin: 0 0 1rem 0;
+  line-height: 1.2;
+  color: var(--color-brand);
+}
+
+.categoriesSubtitle {
+  font-family: var(--font-navigation);
+  font-size: clamp(0.9rem, 1.4vw, 1rem);
+  line-height: 1.6;
+  margin: 0;
+  color: var(--color-brand);
+}
+
+.categoriesGrid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+  gap: 1rem;
+  align-content: start;
+  padding-top: 3rem;
+}
+
+.categoryCard {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  background: #fafafa;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 20px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+}
+
+.categoryImg {
+  width: 80px;
+  height: 80px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.categoryName {
+  font-family: var(--font-navigation);
+  font-size: 0.85rem;
+  text-align: center;
+  color: var(--color-brand);
+}
+
+/* ── Metrics Section ────────────────────────────── */
+.metricsSection {
+  min-height: 100svh;
+  background: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4rem 3rem;
+  box-sizing: border-box;
+}
+
+.metricsBlock {
+  display: flex;
+  flex-direction: row;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.metricItem {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 1.5rem 2rem;
+  border-right: 1px solid rgba(0, 0, 0, 0.1);
+  color: var(--color-brand);
+}
+
+.metricItem:last-child {
+  border-right: none;
+}
+
+.metricValue {
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--color-brand);
+}
+
+.metricLabel {
+  font-family: var(--font-navigation);
+  font-size: clamp(0.8rem, 1.2vw, 0.95rem);
+  text-align: center;
+  color: var(--color-brand);
+}
+
+/* ── Responsive ─────────────────────────────────── */
+@media (max-width: 767px) {
+  .categoriesSection {
+    flex-direction: column;
+    padding: 2.5rem 1.25rem;
+  }
+
+  .categoriesText {
+    flex: unset;
+    position: static;
+    padding-top: 0;
+  }
+
+  .categoriesGrid {
+    padding-top: 1.5rem;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .metricsBlock {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .metricItem {
+    border-right: none;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    padding: 1rem;
+  }
+
+  .metricItem:last-child {
+    border-bottom: none;
   }
 }

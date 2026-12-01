@@ -8,6 +8,13 @@ gsap.registerPlugin(ScrollTrigger)
 
 const ASSETS = '/demos/seamos-mas'
 
+const METRICS = [
+  { value: '1,1M',    label: 'horas de capacitación' },
+  { value: '1.000+',  label: 'cursos' },
+  { value: '15.000+', label: 'personas capacitadas' },
+  { value: '20+',     label: 'empresas' },
+]
+
 function Demo() {
   const experienceRef = useRef(null)
   const curtainRef = useRef(null)
@@ -230,7 +237,7 @@ function Demo() {
               duration: 1,
               ease: 'power1.out',
             },
-            1.15,
+            1,
           )
           
           // Después aparecen las tarjetas laterales.
@@ -249,7 +256,7 @@ function Demo() {
               duration: 1,
               ease: 'power1.out',
             },
-            1.80,
+            1.40,
           )
 
           // El telón azul asciende y cubre la escena anterior.
@@ -526,64 +533,119 @@ function Demo() {
       <div className={styles.experience} ref={experienceRef} id="inicio">
 
         {/* ESCENA 2: queda debajo del telón */}
-        <section className={styles.sceneTwo} aria-label="Áreas de formación">
-        
-          {/* TARJETAS */}
-          <div className={styles.signs}>
-        
-            <div className={`${styles.sign} ${styles.signLeft}`}>
-              <div
-                className={styles.signSurface}
-                onPointerMove={handleSignPointerMove}
-                onPointerLeave={handleSignPointerLeave}
-              >
-                <img
-                  className={styles.signImage}
-                  src={`${ASSETS}/mujer04.jpg`}
-                  alt=""
-                />
-                <div className={styles.signOverlay}>
-                  <h3>Habilidades blandas</h3>
+        <div className={styles.sceneTwo}>
+          <div className={styles.sceneTwoTrack}>
+
+            {/* TARJETAS FOTOGRÁFICAS */}
+            <section className={styles.signsSection} aria-label="Tarjetas de habilidades">
+              <div className={styles.signs}>
+
+                <div className={`${styles.sign} ${styles.signLeft}`}>
+                  <div
+                    className={styles.signSurface}
+                    onPointerMove={handleSignPointerMove}
+                    onPointerLeave={handleSignPointerLeave}
+                  >
+                    <img
+                      className={styles.signImage}
+                      src={`${ASSETS}/mujer04.jpg`}
+                      alt=""
+                    />
+                    <div className={styles.signOverlay}>
+                      <h3>Habilidades blandas</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={`${styles.sign} ${styles.signCenter}`}>
+                  <div
+                    className={styles.signSurface}
+                    onPointerMove={handleSignPointerMove}
+                    onPointerLeave={handleSignPointerLeave}
+                  >
+                    <img
+                      className={styles.signImage}
+                      src={`${ASSETS}/hombre01.jpg`}
+                      alt=""
+                    />
+                    <div className={styles.signOverlay}>
+                      <h3>Productividad digital y análisis de datos</h3>
+                    </div>
+                  </div>
+                </div>
+
+                <div className={`${styles.sign} ${styles.signRight}`}>
+                  <div
+                    className={styles.signSurface}
+                    onPointerMove={handleSignPointerMove}
+                    onPointerLeave={handleSignPointerLeave}
+                  >
+                    <img
+                      className={styles.signImage}
+                      src={`${ASSETS}/mujer02.jpg`}
+                      alt=""
+                    />
+                    <div className={styles.signOverlay}>
+                      <h3>Normativas</h3>
+                    </div>
+                  </div>
+                </div>
+
+              </div>
+            </section>
+
+            {/* CATEGORÍAS DE FORMACIÓN */}
+            <section className={styles.categoriesSection} aria-label="Áreas de formación">
+              <div className={styles.categoriesText}>
+                <h2 className={styles.categoriesTitle}>Áreas de formación</h2>
+                <p className={styles.categoriesSubtitle}>Diseñamos programas que combinan teoría y práctica para preparar equipos con las habilidades que el mercado laboral demanda.</p>
+              </div>
+              <div className={styles.categoriesGrid}>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/aseo.jpg`} alt="Aseo" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Aseo</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/salud.jpg`} alt="Salud" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Salud</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/administracion.jpg`} alt="Administración" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Administración</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/gastronomia.jpg`} alt="Gastronomía" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Gastronomía</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/ofimatica.jpg`} alt="Ofimática" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Ofimática</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/tecnico.jpg`} alt="Técnico" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Técnico</span>
+                </div>
+                <div className={styles.categoryCard}>
+                  <img src={`${ASSETS}/habilidades-blandas.jpg`} alt="Habilidades blandas" className={styles.categoryImg} />
+                  <span className={styles.categoryName}>Habilidades blandas</span>
                 </div>
               </div>
-            </div>
-        
-            <div className={`${styles.sign} ${styles.signCenter}`}>
-              <div
-                className={styles.signSurface}
-                onPointerMove={handleSignPointerMove}
-                onPointerLeave={handleSignPointerLeave}
-              >
-                <img
-                  className={styles.signImage}
-                  src={`${ASSETS}/hombre01.jpg`}
-                  alt=""
-                />
-                <div className={styles.signOverlay}>
-                  <h3>Productividad digital y análisis de datos</h3>
-                </div>
+            </section>
+
+            {/* MÉTRICAS INSTITUCIONALES */}
+            <section className={styles.metricsSection} aria-label="Métricas institucionales">
+              <div className={styles.metricsBlock}>
+                {METRICS.map((m, i) => (
+                  <div className={styles.metricItem} key={i}>
+                    <span className={styles.metricValue}>{m.value}</span>
+                    <span className={styles.metricLabel}>{m.label}</span>
+                  </div>
+                ))}
               </div>
-            </div>
-        
-            <div className={`${styles.sign} ${styles.signRight}`}>
-              <div
-                className={styles.signSurface}
-                onPointerMove={handleSignPointerMove}
-                onPointerLeave={handleSignPointerLeave}
-              >
-                <img
-                  className={styles.signImage}
-                  src={`${ASSETS}/mujer02.jpg`}
-                  alt=""
-                />
-                <div className={styles.signOverlay}>
-                  <h3>Normativas</h3>
-                </div>
-              </div>
-            </div>
-        
+            </section>
+
           </div>
-        </section>
+        </div>
 
         {/* ESCENA 4: GRUPO */}
         <section
