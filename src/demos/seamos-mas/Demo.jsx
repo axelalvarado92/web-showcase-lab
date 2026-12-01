@@ -291,7 +291,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            4.4,
+            3.7,
           )
 
           // t=6.0 → t=9.6: 7 category cards ascend inside the viewport.
