@@ -1,0 +1,26 @@
+{
+  "verdict": "CHANGES_REQUESTED",
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "blocker",
+      "title": "Scene content, JSX, and animations modified beyond the lifecycle fix",
+      "requirements_violated": [
+        "Tarea 2 item 7: Mantener todas las animaciones, posiciones, duraciones, transiciones y comportamientos visuales existentes.",
+        "Tarea 2 item 8: No modificar el contenido JSX ni los estilos visuales.",
+        "Tarea 2 item 10: No modificar ninguna de las cinco escenas."
+      ],
+      "evidence": [
+        "Scene 2 JSX rewritten: city background, sky video, people, flowers, and cityVariant images removed; replaced with photo-card signs (diff base 253984f → 19d3279).",
+        "Four transition timeline animations deleted: .flowers (position 0.8), .cityVariant (position 1.0), .cityVariants (position 1.0), .people (position 2.7) — these are live scroll-driven animations that no longer execute.",
+        "handleSignPointerMove: motion.rotateX(), motion.rotateY(), motion.scale() calls removed — 3D tilt and scale-on-hover interaction eliminated.",
+        "handleSignPointerLeave: motion.rotateX(0), motion.rotateY(0), motion.scale(1) resets removed.",
+        "Scene 1 curtain background changed from <img src=recursos-05.png> to <video src=video-corporativo1.mp4>.",
+        "Asset paths changed: grupo-optimizado.webp → curso2.jpg in preload effect and scene 4 img."
+      ],
+      "consequence": "Card 3D tilt interaction is gone. Scenes 1 and 2 display different content and are missing several parallax animations. Scene 4 shows a different image. These are visual and behavioral regressions unrelated to the lifecycle stabilization task.",
+      "correction": "Isolate the lifecycle fix (gsap.context wrap, deps array correction, quickTo cleanup) from scene and interaction changes. Restore all removed JSX elements (flowers, cityVariant, cityVariants, people, sky video, curtain img), their transition animations, and the rotateX/rotateY/scale calls in pointer handlers to match the state of 253984f."
+    }
+  ],
+  "reviewDoc": "c:\\Terraform\\Web-showcase-lab\\.agents\\tasks\\stabilize-gsap\\review.md"
+}

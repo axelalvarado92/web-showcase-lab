@@ -303,7 +303,7 @@ function Demo() {
                 categoriesGridRef.current.scrollHeight -
                 categoriesGridViewportRef.current.clientHeight
               ),
-              duration: 3.6,
+              duration: 3.1,
               ease: 'none',
             },
             6.0,
@@ -458,17 +458,6 @@ function Demo() {
             sceneFiveStart,
           )
 
-          // Texto continúa ascendiendo mientras sceneFive lo cubre desde abajo.
-          transition.to(
-            sceneFourTextRef.current,
-            {
-              yPercent: -150,
-              duration: 1.6,
-              ease: 'none',
-            },
-            sceneFiveStart,
-          )
-
           // El título y el mapa comienzan a desplazarse
           // desde el mismo instante en que entra el telón.
           transition.to(
@@ -481,6 +470,20 @@ function Demo() {
               ease: 'none',
             },
             mapStart,
+          )
+
+          // El texto sale completamente por encima del viewport.
+          transition.to(
+            sceneFourTextRef.current,
+            {
+              y: () => -(
+                sceneFourRef.current.clientHeight +
+                sceneFourTextRef.current.offsetHeight
+              ),
+              duration: 4,
+              ease: 'none',
+            },
+            18,
           )
           
           // La línea y el marcador avanzan sincronizados.
@@ -687,9 +690,9 @@ function Demo() {
             </section>
 
             {/* CATEGORÍAS DE FORMACIÓN */}
-            <section className={styles.categoriesSection} aria-label="Áreas de formación" ref={categoriesSectionRef}>
+            <section className={styles.categoriesSection} aria-label="Categorias de formación" ref={categoriesSectionRef}>
               <div className={styles.categoriesText}>
-                <h2 className={styles.categoriesTitle}>Áreas de formación</h2>
+                <h2 className={styles.categoriesTitle}>CATEGORIAS DE FORMACIÓN</h2>
                 <p className={styles.categoriesSubtitle}>Diseñamos programas que combinan teoría y práctica para preparar equipos con las habilidades que el mercado laboral demanda.</p>
               </div>
               <div className={styles.categoriesGridViewport} ref={categoriesGridViewportRef}>
@@ -753,21 +756,23 @@ function Demo() {
             alt=""
             decoding="async"
           />
-          <div className={styles.sceneFourText} ref={sceneFourTextRef}>
-            <h2 className={styles.sceneFourTitle}>
-              El poder de las capacitaciones efectivas
-            </h2>
-            <p className={styles.sceneFourParagraph}>
-              Con más de 15 años de experiencia, hemos ayudado a cientos de empresas
-              a alcanzar sus metas. ¿Está listo para llevar su negocio al siguiente nivel?
-            </p>
-            <p className={styles.sceneFourParagraphSecondary}>
-              Contáctenos hoy para una consulta gratuita y descubra cómo podemos
-              personalizar nuestras capacitaciones para satisfacer las necesidades
-              específicas de su empresa.
-            </p>
-          </div>
         </section>
+        
+        {/* TEXTO INSTITUCIONAL: CAPA INDEPENDIENTE */}
+        <div className={styles.sceneFourText} ref={sceneFourTextRef}>
+          <h2 className={styles.sceneFourTitle}>
+            EL PODER DE LAS CAPACITACIONES EFECTIVAS
+          </h2>
+          <p className={styles.sceneFourParagraph}>
+            Con más de 15 años de experiencia, hemos ayudado a cientos de empresas
+            a alcanzar sus metas. ¿Está listo para llevar su negocio al siguiente nivel?
+          </p>
+          <p className={styles.sceneFourParagraphSecondary}>
+            Contáctenos hoy para una consulta gratuita y descubra cómo podemos
+            personalizar nuestras capacitaciones para satisfacer las necesidades
+            específicas de su empresa.
+          </p>
+        </div>
 
         {/* ESCENA 1: telón que se desplaza hacia arriba */}
         <section className={styles.curtain} ref={curtainRef}>

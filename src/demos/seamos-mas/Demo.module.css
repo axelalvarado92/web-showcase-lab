@@ -507,7 +507,7 @@
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: rgba(0, 0, 0, 0.48);
+  background: rgba(0, 0, 0, 0.64);
   pointer-events: none;
 }
 
@@ -981,9 +981,9 @@
 }
 
 .categoryImg {
-  width: 72px;
-  height: 72px;
-  border-radius: 12px;
+  width: 200px;
+  height: 200px;
+  border-radius: 14px;
   object-fit: cover;
   flex-shrink: 0;
 }
@@ -992,7 +992,7 @@
   font-family: var(--font-display);
   font-size: clamp(1rem, 1.4vw, 1.3rem);
   font-weight: 400;
-  color: var(--color-brand);
+  color: #612086;
   line-height: 1.2;
 }
 
@@ -1089,54 +1089,55 @@
 
 .sceneFourText {
   position: absolute;
-  z-index: 3;
+  z-index: 4;
   bottom: 0;
-  left: 50%;
-  transform: translateX(-50%);
-  width: 70%;
-  max-width: 900px;
-  padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
-  background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.38) 60%, transparent 100%);
+  left: 0;
+  box-sizing: border-box;
+  width: 100%;
+  padding: clamp(3rem, 5vw, 5rem) 15%;
+  background: transparent;
   color: #ffffff;
   text-align: center;
   will-change: transform;
 }
 
 .sceneFourTitle {
-  margin: 0 0 1.25rem;
+  margin: 0 0 1.8rem;
   font-family: var(--font-display);
-  font-size: clamp(1.6rem, 3.2vw, 3rem);
+  font-size: clamp(2.4rem, 4.2vw, 4.5rem);
   font-weight: 400;
-  line-height: 1.1;
+  line-height: 1.08;
   letter-spacing: 0.01em;
+  color: #ea9028;
 }
 
 .sceneFourParagraph {
-  margin: 0 0 1rem;
-  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
-  line-height: 1.7;
-  opacity: 0.92;
+  margin: 0 0 1.3rem;
+  font-size: clamp(1.2rem, 1.7vw, 1.5rem);
+  line-height: 1.6;
+  opacity: 0.95;
 }
 
 .sceneFourParagraphSecondary {
   margin: 0;
-  font-size: clamp(0.9rem, 1.2vw, 1.05rem);
-  line-height: 1.7;
-  opacity: 0.78;
+  font-size: clamp(1.1rem, 1.5vw, 1.35rem);
+  line-height: 1.6;
+  opacity: 0.88;
 }
 
 @media (max-width: 767px) {
   .sceneFourText {
-    width: 88%;
-    padding: 2rem 1.25rem 2.5rem;
+    width: 90%;
+    padding: 2rem 0 2.5rem;
   }
 
   .sceneFourTitle {
-    font-size: clamp(1.3rem, 5.5vw, 1.8rem);
+    font-size: clamp(1.8rem, 7vw, 2.5rem);
   }
 
   .sceneFourParagraph,
   .sceneFourParagraphSecondary {
-    font-size: clamp(0.88rem, 3.5vw, 1rem);
+    font-size: clamp(1rem, 4vw, 1.2rem);
   }
 }
+
