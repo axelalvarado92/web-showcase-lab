@@ -424,6 +424,15 @@ function Demo() {
 
           // ESCENA 5: entrada del telón azul y revelado del mapa.
           // El telón azul asciende desde abajo.
+          const textHeight = sceneFourTextRef.current.offsetHeight
+          const viewportHeight = sceneFourRef.current.clientHeight
+          const fraction = Math.max(0, Math.min(1,
+            (viewportHeight - 0.85 * textHeight) / (1.5 * textHeight)
+          ))
+          const sceneFiveDelay = fraction * 1.6
+          const sceneFiveStart = 20.1 + sceneFiveDelay
+          const mapStart = sceneFiveStart + 1.6
+
           transition.fromTo(
             sceneFiveRef.current,
             {
@@ -434,7 +443,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            20.1,
+            sceneFiveStart,
           )
           
           // La imagen del equipo se desplaza hacia arriba,
@@ -446,7 +455,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            20.1,
+            sceneFiveStart,
           )
 
           // Texto continúa ascendiendo mientras sceneFive lo cubre desde abajo.
@@ -457,7 +466,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            20.1,
+            sceneFiveStart,
           )
 
           // El título y el mapa comienzan a desplazarse
@@ -471,7 +480,7 @@ function Demo() {
               duration: 6.1,
               ease: 'none',
             },
-            21.7,
+            mapStart,
           )
           
           // La línea y el marcador avanzan sincronizados.
@@ -485,10 +494,10 @@ function Demo() {
                   return 5
                 }
           
-                const viewportHeight = sceneFiveRef.current.clientHeight
-                const originalTravelDistance = viewportHeight * 6
+                const vpHeight = sceneFiveRef.current.clientHeight
+                const originalTravelDistance = vpHeight * 6
                 const currentTravelDistance =
-                  mapJourneyRef.current.offsetHeight - viewportHeight
+                  mapJourneyRef.current.offsetHeight - vpHeight
           
                 return 6 * (currentTravelDistance / originalTravelDistance)
               },
@@ -496,7 +505,7 @@ function Demo() {
               ease: 'none',
               onUpdate: updateMapMarker,
             },
-            window.matchMedia('(max-width: 767px)').matches ? 21.7 : 21.9,
+            window.matchMedia('(max-width: 767px)').matches ? mapStart : mapStart + 0.2,
           )
           // Aparición progresiva de las zonas geográficas.
           const mapArtwork = mapRouteRef.current.closest(
@@ -507,23 +516,23 @@ function Demo() {
             mapArtwork.querySelectorAll(`.${styles.mapZone}`),
           )
           
-          const viewportHeight = sceneFiveRef.current.clientHeight
+          const zoneViewportHeight = sceneFiveRef.current.clientHeight
           const travelDistance =
-            mapJourneyRef.current.offsetHeight - viewportHeight
+            mapJourneyRef.current.offsetHeight - zoneViewportHeight
           
           zones.forEach((zone) => {
             const zonePosition =
               mapArtwork.offsetTop + zone.offsetTop
           
             const revealPosition =
-              Math.max(0, zonePosition - viewportHeight * 0.78)
+              Math.max(0, zonePosition - zoneViewportHeight * 0.78)
           
             const progress = Math.min(
               1,
               revealPosition / travelDistance,
             )
           
-            const revealTime = 21.7 + progress * 6.1
+            const revealTime = mapStart + progress * 6.1
           
             transition.fromTo(
               zone,

@@ -502,6 +502,15 @@
   pointer-events: none;
 }
 
+.sceneFour::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  background: rgba(0, 0, 0, 0.48);
+  pointer-events: none;
+}
+
 .groupImage {
   position: absolute;
   inset: 0;
@@ -1084,7 +1093,8 @@
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: min(90%, 760px);
+  width: 70%;
+  max-width: 900px;
   padding: clamp(2.5rem, 5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
   background: linear-gradient(to top, rgba(0,0,0,0.72) 0%, rgba(0,0,0,0.38) 60%, transparent 100%);
   color: #ffffff;
@@ -1117,7 +1127,7 @@
 
 @media (max-width: 767px) {
   .sceneFourText {
-    width: 100%;
+    width: 88%;
     padding: 2rem 1.25rem 2.5rem;
   }
 
