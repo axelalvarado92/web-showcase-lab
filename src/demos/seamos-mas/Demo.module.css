@@ -104,7 +104,7 @@
   position: absolute;
   z-index: 1;
   inset: 0;
-  overflow: hidden;
+  /* overflow: hidden removed so the sceneTwoTrack (~300svh) is not clipped. */
 }
 
 /* FONDO */
@@ -914,6 +914,13 @@
 
 .categoriesText {
   flex: 0 0 320px;
+  /*
+   * position: sticky is declared here for the future GSAP stage where the
+   * grid scrolls past this column. It has no effect in the current animated
+   * context because the GSAP ScrollTrigger pin consumes all scroll events;
+   * no native overflow scroll reaches this element. Activate once the next
+   * stage drives the categoriesGrid independently.
+   */
   position: sticky;
   top: 0;
   padding-top: 3rem;

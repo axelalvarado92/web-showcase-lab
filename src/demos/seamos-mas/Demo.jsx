@@ -273,9 +273,11 @@ function Demo() {
             6,
           )
 
-          // La escena 2 se desplaza más lentamente detrás del telón azul.
+          // La sección de tarjetas se desplaza más lentamente detrás del telón azul.
+          // Se anima .signsSection (100svh) en lugar de .sceneTwo para que
+          // yPercent: -35 equivalga a ~35svh como en la composición original.
           transition.to(
-            `.${styles.sceneTwo}`,
+            `.${styles.signsSection}`,
             {
               yPercent: -35,
               duration: 1.6,
@@ -602,31 +604,31 @@ function Demo() {
               </div>
               <div className={styles.categoriesGrid}>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/aseo.jpg`} alt="Aseo" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/aseo.jpg`} alt="Aseo" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Aseo</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/salud.jpg`} alt="Salud" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/salud.jpg`} alt="Salud" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Salud</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/administracion.jpg`} alt="Administración" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/administracion.jpg`} alt="Administración" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Administración</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/gastronomia.jpg`} alt="Gastronomía" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/gastronomia.jpg`} alt="Gastronomía" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Gastronomía</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/ofimatica.jpg`} alt="Ofimática" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/ofimatica.jpg`} alt="Ofimática" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Ofimática</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/tecnico.jpg`} alt="Técnico" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/tecnico.jpg`} alt="Técnico" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Técnico</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/habilidades-blandas.jpg`} alt="Habilidades blandas" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/habilidades-blandas.jpg`} alt="Habilidades blandas" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Habilidades blandas</span>
                 </div>
               </div>
