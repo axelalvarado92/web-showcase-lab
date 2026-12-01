@@ -41,7 +41,7 @@ function Demo() {
   useEffect(() => {
     const image = new Image()
   
-    image.src = `${ASSETS}/curso2.jpg`
+    image.src = `${ASSETS}/curso2.webp`
   
     image.decode().catch(() => {
       // El navegador podrá mostrarla cuando termine de cargar.
@@ -608,7 +608,7 @@ function Demo() {
           >
             <img
               className={styles.logo}
-              src={`${ASSETS}/logo.png`}
+              src={`${ASSETS}/logo.webp`}
               alt="Seamos Más"
             />
           </a>
@@ -643,7 +643,7 @@ function Demo() {
                   >
                     <img
                       className={styles.signImage}
-                      src={`${ASSETS}/mujer04.jpg`}
+                      src={`${ASSETS}/mujer04.webp`}
                       alt=""
                     />
                     <div className={styles.signOverlay}>
@@ -660,7 +660,7 @@ function Demo() {
                   >
                     <img
                       className={styles.signImage}
-                      src={`${ASSETS}/hombre01.jpg`}
+                      src={`${ASSETS}/hombre01.webp`}
                       alt=""
                     />
                     <div className={styles.signOverlay}>
@@ -677,7 +677,7 @@ function Demo() {
                   >
                     <img
                       className={styles.signImage}
-                      src={`${ASSETS}/mujer02.jpg`}
+                      src={`${ASSETS}/mujer02.webp`}
                       alt=""
                     />
                     <div className={styles.signOverlay}>
@@ -698,31 +698,31 @@ function Demo() {
               <div className={styles.categoriesGridViewport} ref={categoriesGridViewportRef}>
                 <div className={styles.categoriesGrid} ref={categoriesGridRef}>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/aseo.jpg`} alt="Aseo" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/aseo.webp`} alt="Aseo" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Aseo</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/salud.jpg`} alt="Salud" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/salud.webp`} alt="Salud" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Salud</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/administracion.jpg`} alt="Administración" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/administracion.webp`} alt="Administración" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Administración</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/gastronomia.jpg`} alt="Gastronomía" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/gastronomia.webp`} alt="Gastronomía" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Gastronomía</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/ofimatica.jpg`} alt="Ofimática" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/ofimatica.webp`} alt="Ofimática" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Ofimática</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/tecnico.jpg`} alt="Técnico" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/tecnico.webp`} alt="Técnico" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Técnico</span>
                 </div>
                 <div className={styles.categoryCard}>
-                  <img src={`${ASSETS}/habilidades-blandas.jpg`} alt="Habilidades blandas" width="80" height="80" className={styles.categoryImg} />
+                  <img src={`${ASSETS}/habilidades-blandas.webp`} alt="Habilidades blandas" width="80" height="80" className={styles.categoryImg} />
                   <span className={styles.categoryName}>Habilidades blandas</span>
                 </div>
               </div>
@@ -752,7 +752,7 @@ function Demo() {
         >
           <img
             className={styles.groupImage}
-            src={`${ASSETS}/curso2.jpg`}
+            src={`${ASSETS}/curso2.webp`}
             alt=""
             decoding="async"
           />
@@ -972,7 +972,7 @@ function Demo() {
               <div className={styles.footerHeader}>
                 <img
                   className={styles.footerLogo}
-                  src={`${ASSETS}/logo.png`}
+                  src={`${ASSETS}/logo.webp`}
                   alt="Seamos Más"
                 />
                 <h2 className={styles.footerSlogan}>
