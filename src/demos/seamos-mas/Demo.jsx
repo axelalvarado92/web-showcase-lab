@@ -14,6 +14,7 @@ function Demo() {
   const titleRef = useRef(null)
   const titleStretchRef = useRef(null)
   const signMotionRef = useRef(new WeakMap())
+  const signMotionListRef = useRef([])
   const sceneThreeRef = useRef(null)
   const sceneFourRef = useRef(null)
   const sceneFiveRef = useRef(null)
@@ -26,7 +27,7 @@ function Demo() {
   useEffect(() => {
     const image = new Image()
   
-    image.src = `${ASSETS}/grupo-optimizado.webp`
+    image.src = `${ASSETS}/curso2.jpg`
   
     image.decode().catch(() => {
       // El navegador podrá mostrarla cuando termine de cargar.
@@ -51,6 +52,7 @@ function Demo() {
       }
   
       signMotionRef.current.set(element, motion)
+      signMotionListRef.current.push(motion)
     }
   
     return motion
@@ -72,13 +74,8 @@ function Demo() {
   
     const motion = getSignMotion(element)
   
-    motion.x((x - 0.5) * 10)
-    motion.y(-4 + (y - 0.5) * 10)
-  
-    motion.rotateY((x - 0.5) * 30)
-    motion.rotateX((0.5 - y) * 30)
-  
-    motion.scale(4)
+    motion.x((x - 0.5) * 8)
+    motion.y((y - 0.5) * 8)
   }
   
   const handleSignPointerLeave = (event) => {
@@ -88,9 +85,6 @@ function Demo() {
   
     motion.x(0)
     motion.y(0)
-    motion.rotateX(0)
-    motion.rotateY(0)
-    motion.scale(1)
   }
 
   useEffect(() => {
@@ -119,399 +113,369 @@ function Demo() {
   
   
   useLayoutEffect(() => {
-    const media = gsap.matchMedia()
-  
-    media.add(
-      '(prefers-reduced-motion: no-preference)',
-      () => {
-        // Aparición inicial del título.
-        const intro = gsap.timeline({
-          defaults: {
-            ease: 'power3.out',
-          },
-        })
-  
-        intro.fromTo(
-          '.hero-line',
-          {
-            yPercent: 110,
-            opacity: 0,
-          },
-          {
-            yPercent: 0,
-            opacity: 1,
-            duration: 0.9,
-            stagger: 0.25,
-          },
-        )
-  
-        intro.to(
-          titleRef.current,
-          {
-            scale: 0.82,
-            z: -120,
-            duration: 0.8,
-            ease: 'power2.inOut',
-          },
-          '+=0.01',
-        )
-  
-        // Transición entre las dos escenas.
-        const transition = gsap.timeline({
-          scrollTrigger: {
-            trigger: experienceRef.current,
-            start: 'top top',
-            end: '+=2000%',
-            scrub: 1,
-            pin: true,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-          },
-        })
-
-        // Preparación del recorrido sobre el mapa.
-        const route = mapRouteRef.current
-        const routeLength = route.getTotalLength()
-        
-        gsap.set(route, {
-          strokeDasharray: routeLength,
-          strokeDashoffset: routeLength,
-        })
-        
-        const routeProgress = { value: 0 }
-        
-        const updateMapMarker = () => {
-          const progress = routeProgress.value
-        
-          // Sincronizar el trazado con el marcador.
-          route.style.strokeDashoffset = routeLength * (1 - progress)
-        
-          // Posicionar la flecha sobre el extremo del trazado.
-          const point = route.getPointAtLength(
-            routeLength * progress,
-          )
-        
-          mapMarkerRef.current.setAttribute(
-            'transform',
-            `translate(${point.x} ${point.y})`,
-          )
-        }
-        
-        updateMapMarker()
-  
-        // El telón completo se desplaza hacia arriba.
-        transition.to(
-          curtainRef.current,
-          {
-            yPercent: -100,
-            duration: 1.6,
-            ease: 'none',
-          },
-          0,
-        )
-  
-        // Primero aparece el pasto y las flores.
-        transition.fromTo(
-          `.${styles.flowers}`,
-          {
-            yPercent: 100,
-          },
-          {
-            yPercent: 0,
-            duration: 2,
-            ease: 'none',
-          },
-          0.8,
-        )
-
-        transition.fromTo(
-          `.${styles.cityVariant}`,
-          {
-            yPercent: 100,
-            autoAlpha: 0,
-          },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: 2.5,
-            ease: 'none',
-          },
-          1,
-        )
-
-        // Las ciudades aparecen después de las flores.
-        transition.fromTo(
-          `.${styles.cityVariants}`,
-          {
-            yPercent: 100,
-            autoAlpha: 0,
-          },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            duration: 2.0,
-            ease: 'power1.out',
-          },
-          1,
-        )
-  
-        // Personas: solo yPercent (sin xPercent)
-        transition.fromTo(
-          `.${styles.people}`,
-          { yPercent: 100 },
-          { yPercent: 0, duration: 2.2, ease: 'none' },
-          2.7,
-        )
-  
-        // El título se deforma y retrocede en profundidad.
-        transition.to(
-          titleStretchRef.current,
-          {
-            scaleY: 1.27,
-            duration: 1,
-            ease: 'none',
-            transformOrigin: '50% 50%',
-          },
-          0,
-        )
-  
-        // Primero aparece el cartel central
-        transition.fromTo(
-          `.${styles.signCenter}`,
-          { yPercent: 80, autoAlpha: 0, scale: 0.92 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            scale: 0.85,
-            duration: 1,
-            ease: 'power1.out',
-          },
-          1.15,
-        )
-        
-        // Después aparecen juntos los dos carteles laterales
-        transition.fromTo(
-          [
-            `.${styles.signLeft}`,
-            `.${styles.signRight}`,
-          ],
-          { yPercent: 80, autoAlpha: 0, scale: 0.92 },
-          {
-            yPercent: 0,
-            autoAlpha: 1,
-            scale: 0.85,
-            duration: 1,
-            ease: 'power1.out',
-          },
-          1.80,
-        )
-
-        // El telón azul asciende y cubre la escena anterior.
-        transition.fromTo(
-          sceneThreeRef.current,
-          {
-            yPercent: 100,
-          },
-          {
-            yPercent: 0,
-            duration: 1.6,
-            ease: 'none',
-          },
-          6,
-        )
-
-        // La escena 2 se desplaza más lentamente detrás del telón azul.
-        transition.to(
-          `.${styles.sceneTwo}`,
-          {
-            yPercent: -35,
-            duration: 1.6,
-            ease: 'none',
-          },
-          6,
-        )
-
-        // Las líneas comienzan separadas y se acomodan al entrar la escena.
-        transition.fromTo(
-          `.${styles.textLine}`,
-          {
-            y: (index) => (index - 2) * 30,
-          },
-          {
-            y: 0,
-            duration: 1.6,
-            ease: 'none',
-          },
-          6,
-        )
-        
-        // Las letras se iluminan individualmente y en orden.
-        transition.to(
-          `.${styles.letterHighlight}`,
-          {
-            clipPath: 'inset(0 0% 0 0)',
-            duration: 0.12,
-            stagger: 0.045,
-            ease: 'none',
-          },
-          6.5,
-        )
-
-        // La imagen permanece oculta hasta que comienza la transición.
-        transition.set(
-          sceneFourRef.current,
-          { opacity: 0 },
-          0,
-        )
-
-        // La imagen queda visible detrás del telón azul.
-        transition.set(
-          sceneFourRef.current,
-          { opacity: 1 },
-          10.4,
-        )
-
-        // ESCENA 4: entrada con zoom out.
-        // La escena 3 asciende y revela la imagen de la escena 4.
-        transition.to(
-          sceneThreeRef.current,
-          {
-            yPercent: -100,
-            duration: 1.6,
-            ease: 'none',
-          },
-          10.4,
-        )
-        
-        // La imagen se aleja mientras queda descubierta.
-        transition.fromTo(
-          `.${styles.groupImage}`,
-          {
-            scale: 1.35,
-          },
-          {
-            scale: 1,
-            duration: 1.6,
-            ease: 'none',
-          },
-          10.4,
-        )
-
-        // ESCENA 5: entrada del telón azul y revelado del mapa.
-        // El telón azul asciende desde abajo.
-        transition.fromTo(
-          sceneFiveRef.current,
-          {
-            yPercent: 100,
-          },
-          {
-            yPercent: 0,
-            duration: 1.6,
-            ease: 'none',
-          },
-          12,
-        )
-        
-        // La imagen del equipo se desplaza hacia arriba,
-        // a menor velocidad que el telón.
-        transition.to(
-          `.${styles.groupImage}`,
-          {
-            yPercent: -20,
-            duration: 1.6,
-            ease: 'none',
-          },
-          12,
-        )
-
-        // El título y el mapa comienzan a desplazarse
-        // desde el mismo instante en que entra el telón.
-        transition.to(
-          mapJourneyRef.current,
-          {
-            y: () =>
-              -(mapJourneyRef.current.offsetHeight -
-                sceneFiveRef.current.clientHeight),
-            duration: 6.1,
-            ease: 'none',
-          },
-          13.6,
-        )
-        
-        // La línea y el marcador avanzan sincronizados.
-        transition.to(
-          routeProgress,
-          {
-            value: 1,
-        
-            duration: () => {
-              if (window.matchMedia('(max-width: 767px)').matches) {
-                return 5
-              }
-        
-              const viewportHeight = sceneFiveRef.current.clientHeight
-              const originalTravelDistance = viewportHeight * 6
-              const currentTravelDistance =
-                mapJourneyRef.current.offsetHeight - viewportHeight
-        
-              return 6 * (currentTravelDistance / originalTravelDistance)
+    const context = gsap.context(() => {
+      const media = gsap.matchMedia()
+    
+      media.add(
+        '(prefers-reduced-motion: no-preference)',
+        () => {
+          // Aparición inicial del título.
+          const intro = gsap.timeline({
+            defaults: {
+              ease: 'power3.out',
             },
-        
-            ease: 'none',
-            onUpdate: updateMapMarker,
-          },
-          window.matchMedia('(max-width: 767px)').matches ? 13.6 : 13.8,
-        )
-        // Aparición progresiva de las zonas geográficas.
-        const mapArtwork = mapRouteRef.current.closest(
-          `.${styles.mapArtwork}`,
-        )
-        
-        const zones = gsap.utils.toArray(
-          mapArtwork.querySelectorAll(`.${styles.mapZone}`),
-        )
-        
-        const viewportHeight = sceneFiveRef.current.clientHeight
-        const travelDistance =
-          mapJourneyRef.current.offsetHeight - viewportHeight
-        
-        zones.forEach((zone) => {
-          const zonePosition =
-            mapArtwork.offsetTop + zone.offsetTop
-        
-          const revealPosition =
-            Math.max(0, zonePosition - viewportHeight * 0.78)
-        
-          const progress = Math.min(
-            1,
-            revealPosition / travelDistance,
+          })
+    
+          intro.fromTo(
+            '.hero-line',
+            {
+              yPercent: 110,
+              opacity: 0,
+            },
+            {
+              yPercent: 0,
+              opacity: 1,
+              duration: 0.9,
+              stagger: 0.25,
+            },
           )
-        
-          const revealTime = 13.6 + progress * 6.1
-        
+    
+          intro.to(
+            titleRef.current,
+            {
+              scale: 0.82,
+              z: -120,
+              duration: 0.8,
+              ease: 'power2.inOut',
+            },
+            '+=0.01',
+          )
+    
+          // Transición entre las dos escenas.
+          const transition = gsap.timeline({
+            scrollTrigger: {
+              trigger: experienceRef.current,
+              start: 'top top',
+              end: '+=2000%',
+              scrub: 1,
+              pin: true,
+              anticipatePin: 1,
+              invalidateOnRefresh: true,
+            },
+          })
+
+          // Preparación del recorrido sobre el mapa.
+          const route = mapRouteRef.current
+          const routeLength = route.getTotalLength()
+          
+          gsap.set(route, {
+            strokeDasharray: routeLength,
+            strokeDashoffset: routeLength,
+          })
+          
+          const routeProgress = { value: 0 }
+          
+          const updateMapMarker = () => {
+            const progress = routeProgress.value
+          
+            // Sincronizar el trazado con el marcador.
+            route.style.strokeDashoffset = routeLength * (1 - progress)
+          
+            // Posicionar la flecha sobre el extremo del trazado.
+            const point = route.getPointAtLength(
+              routeLength * progress,
+            )
+          
+            mapMarkerRef.current.setAttribute(
+              'transform',
+              `translate(${point.x} ${point.y})`,
+            )
+          }
+          
+          updateMapMarker()
+    
+          // El telón completo se desplaza hacia arriba.
+          transition.to(
+            curtainRef.current,
+            {
+              yPercent: -100,
+              duration: 1.6,
+              ease: 'none',
+            },
+            0,
+          )
+    
+          // El título se deforma y retrocede en profundidad.
+          transition.to(
+            titleStretchRef.current,
+            {
+              scaleY: 1.27,
+              duration: 1,
+              ease: 'none',
+              transformOrigin: '50% 50%',
+            },
+            0,
+          )
+    
+          // Primero aparece la tarjeta central.
           transition.fromTo(
-            zone,
+            `.${styles.signCenter}`,
             {
+              yPercent: 80,
               autoAlpha: 0,
-              y: 18,
-              scale: 0.92,
             },
             {
+              yPercent: 0,
               autoAlpha: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.7,
-              ease: 'back.out(1.7)',
+              duration: 1,
+              ease: 'power1.out',
             },
-            revealTime,
+            1.15,
           )
-        })      
-      },
-    )
-  
-    // Limpieza de matchMedia al revertir el context.
-    return () => media.revert()
-  }, experienceRef)
+          
+          // Después aparecen las tarjetas laterales.
+          transition.fromTo(
+            [
+              `.${styles.signLeft}`,
+              `.${styles.signRight}`,
+            ],
+            {
+              yPercent: 80,
+              autoAlpha: 0,
+            },
+            {
+              yPercent: 0,
+              autoAlpha: 1,
+              duration: 1,
+              ease: 'power1.out',
+            },
+            1.80,
+          )
+
+          // El telón azul asciende y cubre la escena anterior.
+          transition.fromTo(
+            sceneThreeRef.current,
+            {
+              yPercent: 100,
+            },
+            {
+              yPercent: 0,
+              duration: 1.6,
+              ease: 'none',
+            },
+            6,
+          )
+
+          // La escena 2 se desplaza más lentamente detrás del telón azul.
+          transition.to(
+            `.${styles.sceneTwo}`,
+            {
+              yPercent: -35,
+              duration: 1.6,
+              ease: 'none',
+            },
+            6,
+          )
+
+          // Las líneas comienzan separadas y se acomodan al entrar la escena.
+          transition.fromTo(
+            `.${styles.textLine}`,
+            {
+              y: (index) => (index - 2) * 30,
+            },
+            {
+              y: 0,
+              duration: 1.6,
+              ease: 'none',
+            },
+            6,
+          )
+          
+          // Las letras se iluminan individualmente y en orden.
+          transition.to(
+            `.${styles.letterHighlight}`,
+            {
+              clipPath: 'inset(0 0% 0 0)',
+              duration: 0.12,
+              stagger: 0.045,
+              ease: 'none',
+            },
+            6.5,
+          )
+
+          // La imagen permanece oculta hasta que comienza la transición.
+          transition.set(
+            sceneFourRef.current,
+            { opacity: 0 },
+            0,
+          )
+
+          // La imagen queda visible detrás del telón azul.
+          transition.set(
+            sceneFourRef.current,
+            { opacity: 1 },
+            10.4,
+          )
+
+          // ESCENA 4: entrada con zoom out.
+          // La escena 3 asciende y revela la imagen de la escena 4.
+          transition.to(
+            sceneThreeRef.current,
+            {
+              yPercent: -100,
+              duration: 1.6,
+              ease: 'none',
+            },
+            10.4,
+          )
+          
+          // La imagen se aleja mientras queda descubierta.
+          transition.fromTo(
+            `.${styles.groupImage}`,
+            {
+              scale: 1.35,
+            },
+            {
+              scale: 1,
+              duration: 1.6,
+              ease: 'none',
+            },
+            10.4,
+          )
+
+          // ESCENA 5: entrada del telón azul y revelado del mapa.
+          // El telón azul asciende desde abajo.
+          transition.fromTo(
+            sceneFiveRef.current,
+            {
+              yPercent: 100,
+            },
+            {
+              yPercent: 0,
+              duration: 1.6,
+              ease: 'none',
+            },
+            12,
+          )
+          
+          // La imagen del equipo se desplaza hacia arriba,
+          // a menor velocidad que el telón.
+          transition.to(
+            `.${styles.groupImage}`,
+            {
+              yPercent: -20,
+              duration: 1.6,
+              ease: 'none',
+            },
+            12,
+          )
+
+          // El título y el mapa comienzan a desplazarse
+          // desde el mismo instante en que entra el telón.
+          transition.to(
+            mapJourneyRef.current,
+            {
+              y: () =>
+                -(mapJourneyRef.current.offsetHeight -
+                  sceneFiveRef.current.clientHeight),
+              duration: 6.1,
+              ease: 'none',
+            },
+            13.6,
+          )
+          
+          // La línea y el marcador avanzan sincronizados.
+          transition.to(
+            routeProgress,
+            {
+              value: 1,
+          
+              duration: () => {
+                if (window.matchMedia('(max-width: 767px)').matches) {
+                  return 5
+                }
+          
+                const viewportHeight = sceneFiveRef.current.clientHeight
+                const originalTravelDistance = viewportHeight * 6
+                const currentTravelDistance =
+                  mapJourneyRef.current.offsetHeight - viewportHeight
+          
+                return 6 * (currentTravelDistance / originalTravelDistance)
+              },
+          
+              ease: 'none',
+              onUpdate: updateMapMarker,
+            },
+            window.matchMedia('(max-width: 767px)').matches ? 13.6 : 13.8,
+          )
+          // Aparición progresiva de las zonas geográficas.
+          const mapArtwork = mapRouteRef.current.closest(
+            `.${styles.mapArtwork}`,
+          )
+          
+          const zones = gsap.utils.toArray(
+            mapArtwork.querySelectorAll(`.${styles.mapZone}`),
+          )
+          
+          const viewportHeight = sceneFiveRef.current.clientHeight
+          const travelDistance =
+            mapJourneyRef.current.offsetHeight - viewportHeight
+          
+          zones.forEach((zone) => {
+            const zonePosition =
+              mapArtwork.offsetTop + zone.offsetTop
+          
+            const revealPosition =
+              Math.max(0, zonePosition - viewportHeight * 0.78)
+          
+            const progress = Math.min(
+              1,
+              revealPosition / travelDistance,
+            )
+          
+            const revealTime = 13.6 + progress * 6.1
+          
+            transition.fromTo(
+              zone,
+              {
+                autoAlpha: 0,
+                y: 18,
+                scale: 0.92,
+              },
+              {
+                autoAlpha: 1,
+                y: 0,
+                scale: 1,
+                duration: 0.7,
+                ease: 'back.out(1.7)',
+              },
+              revealTime,
+            )
+          })
+
+          return () => { intro.kill(); transition.scrollTrigger?.kill(); transition.kill() }
+        },
+      )
+
+      // Limpieza de matchMedia al revertir el context.
+      return () => media.revert()
+    }, experienceRef)
+
+    return () => {
+      context.revert()
+      // Kill quickTo tweens created outside gsap.context() in getSignMotion().
+      // These tweens are not tracked by context because they are created in
+      // event handlers on demand. We iterate the companion list and kill each.
+      signMotionListRef.current.forEach((motion) => {
+        motion.x.tween?.kill()
+        motion.y.tween?.kill()
+        motion.rotateX.tween?.kill()
+        motion.rotateY.tween?.kill()
+        motion.scale.tween?.kill()
+      })
+      signMotionListRef.current = []
+    }
+  }, [])
 
   return (
     <main className={styles.demo}>
@@ -562,82 +526,62 @@ function Demo() {
       <div className={styles.experience} ref={experienceRef} id="inicio">
 
         {/* ESCENA 2: queda debajo del telón */}
-        <section className={styles.sceneTwo} aria-label="Segunda escena">
-
-          {/* VIDEO AMBIENTAL — PÁJAROS */}
-          <video
-            className={styles.skyVideo}
-            src={`${ASSETS}/videos/pajaros01-web.mp4`}
-            autoPlay
-            muted
-            playsInline
-            aria-hidden="true"
-            onLoadedMetadata={(event) => {
-              event.currentTarget.currentTime = 2
-            }}
-            onEnded={(event) => {
-              const video = event.currentTarget
-              video.currentTime = 3
-              video.play()
-            }}
-          />
+        <section className={styles.sceneTwo} aria-label="Áreas de formación">
         
-          {/* CIUDADES — VARIANTES PARA COMPARACIÓN */}
-          <img
-            className={styles.cityVariant}
-            src={`${ASSETS}/ciudad02-optimizado.webp`}
-            alt=""
-            aria-hidden="true"
-          />
-          
-          {/* PERSONAS */}
-          <img
-            className={styles.people}
-            src={`${ASSETS}/recursos-04-optimizado.webp`}
-            alt="Grupo de personas"
-            width="2531"
-            height="1144"
-          />
-
-          {/* PASTO Y FLORES */}
-          <img
-            className={styles.flowers}
-            src={`${ASSETS}/flores-optimizado.webp`}
-            alt=""
-            aria-hidden="true"
-          />
-        
-          {/* CARTELES */}
+          {/* TARJETAS */}
           <div className={styles.signs}>
+        
             <div className={`${styles.sign} ${styles.signLeft}`}>
               <div
                 className={styles.signSurface}
                 onPointerMove={handleSignPointerMove}
                 onPointerLeave={handleSignPointerLeave}
               >
-                <span>Habilidades blandas</span>
+                <img
+                  className={styles.signImage}
+                  src={`${ASSETS}/mujer04.jpg`}
+                  alt=""
+                />
+                <div className={styles.signOverlay}>
+                  <h3>Habilidades blandas</h3>
+                </div>
               </div>
             </div>
-          
+        
             <div className={`${styles.sign} ${styles.signCenter}`}>
               <div
                 className={styles.signSurface}
                 onPointerMove={handleSignPointerMove}
                 onPointerLeave={handleSignPointerLeave}
               >
-                <span>Productividad digital y análisis de datos</span>
+                <img
+                  className={styles.signImage}
+                  src={`${ASSETS}/hombre01.jpg`}
+                  alt=""
+                />
+                <div className={styles.signOverlay}>
+                  <h3>Productividad digital y análisis de datos</h3>
+                </div>
               </div>
             </div>
-          
+        
             <div className={`${styles.sign} ${styles.signRight}`}>
               <div
                 className={styles.signSurface}
                 onPointerMove={handleSignPointerMove}
                 onPointerLeave={handleSignPointerLeave}
               >
-                <span>Normativas</span>
+                <img
+                  className={styles.signImage}
+                  src={`${ASSETS}/mujer02.jpg`}
+                  alt=""
+                />
+                <div className={styles.signOverlay}>
+                  <h3>Normativas</h3>
+                </div>
               </div>
             </div>
+        
           </div>
         </section>
 
@@ -649,7 +593,7 @@ function Demo() {
         >
           <img
             className={styles.groupImage}
-            src={`${ASSETS}/grupo-optimizado.webp`}
+            src={`${ASSETS}/curso2.jpg`}
             alt=""
             decoding="async"
           />
@@ -657,10 +601,13 @@ function Demo() {
 
         {/* ESCENA 1: telón que se desplaza hacia arriba */}
         <section className={styles.curtain} ref={curtainRef}>
-          <img
+          <video
             className={styles.background}
-            src={`${ASSETS}/recursos-05.png`}
-            alt=""
+            src={`${ASSETS}/videos/video-corporativo1.mp4`}
+            autoPlay
+            muted
+            loop
+            playsInline
             aria-hidden="true"
           />
 
