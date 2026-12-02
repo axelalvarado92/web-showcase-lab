@@ -179,25 +179,89 @@ function Demo() {
           })
 
           // Preparación del recorrido sobre el mapa.
+          const MAP_CONFIG = {
+            markerScreenPosition: 0.3,
+            routeSamples: 500,
+          }
           const route = mapRouteRef.current
           const routeLength = route.getTotalLength()
+          
+          const routeSamples = Array.from(
+            { length: MAP_CONFIG.routeSamples + 1 },
+            (_, index) => {
+              const progress = index / MAP_CONFIG.routeSamples
+              const point = route.getPointAtLength(routeLength * progress)
+          
+              return {
+                progress,
+                x: point.x,
+                y: point.y,
+              }
+            },
+          )
+          
+          let routeProgress = 0
+          let previousMapY = null
           
           gsap.set(route, {
             strokeDasharray: routeLength,
             strokeDashoffset: routeLength,
           })
           
-          const routeProgress = { value: 0 }
-          
           const updateMapMarker = () => {
-            const progress = routeProgress.value
+            const matrix = route.getScreenCTM()
           
-            // Sincronizar el trazado con el marcador.
-            route.style.strokeDashoffset = routeLength * (1 - progress)
+            if (!matrix) return
           
-            // Posicionar la flecha sobre el extremo del trazado.
+            const currentMapY =
+              Number(gsap.getProperty(mapJourneyRef.current, 'y')) || 0
+          
+            let direction = 0
+          
+            if (previousMapY !== null) {
+              if (currentMapY < previousMapY) {
+                direction = 1
+              } else if (currentMapY > previousMapY) {
+                direction = -1
+              }
+            }
+          
+            previousMapY = currentMapY
+          
+            const viewport = sceneFiveRef.current.getBoundingClientRect()
+          
+            const targetScreenY =
+              viewport.top +
+              viewport.height * MAP_CONFIG.markerScreenPosition
+          
+            let bestProgress = routeProgress
+            let minDistance = Infinity
+          
+            routeSamples.forEach((sample) => {
+              // Evita saltos y respeta la dirección del recorrido.
+              if (direction === 1 && sample.progress < routeProgress) return
+              if (direction === -1 && sample.progress > routeProgress) return
+          
+              const screenY =
+                matrix.b * sample.x +
+                matrix.d * sample.y +
+                matrix.f
+          
+              const distance = Math.abs(screenY - targetScreenY)
+          
+              if (distance < minDistance) {
+                minDistance = distance
+                bestProgress = sample.progress
+              }
+            })
+          
+            routeProgress = bestProgress
+          
+            route.style.strokeDashoffset =
+              routeLength * (1 - routeProgress)
+          
             const point = route.getPointAtLength(
-              routeLength * progress,
+              routeLength * routeProgress,
             )
           
             mapMarkerRef.current.setAttribute(
@@ -374,7 +438,7 @@ function Demo() {
           transition.set(
             sceneFourTextRef.current,
             { yPercent: 150 },
-            0,
+            2,
           )
 
           // La imagen queda visible detrás del telón azul.
@@ -416,7 +480,7 @@ function Demo() {
             { yPercent: 150 },
             {
               yPercent: 0,
-              duration: 1.6,
+              duration: 4,
               ease: 'none',
             },
             18.5,
@@ -468,6 +532,7 @@ function Demo() {
                   sceneFiveRef.current.clientHeight),
               duration: 6.1,
               ease: 'none',
+              onUpdate: updateMapMarker,
             },
             mapStart,
           )
@@ -486,30 +551,6 @@ function Demo() {
             18,
           )
           
-          // La línea y el marcador avanzan sincronizados.
-          transition.to(
-            routeProgress,
-            {
-              value: 1,
-          
-              duration: () => {
-                if (window.matchMedia('(max-width: 767px)').matches) {
-                  return 5
-                }
-          
-                const vpHeight = sceneFiveRef.current.clientHeight
-                const originalTravelDistance = vpHeight * 6
-                const currentTravelDistance =
-                  mapJourneyRef.current.offsetHeight - vpHeight
-          
-                return 6 * (currentTravelDistance / originalTravelDistance)
-              },
-          
-              ease: 'none',
-              onUpdate: updateMapMarker,
-            },
-            window.matchMedia('(max-width: 767px)').matches ? mapStart : mapStart + 0.2,
-          )
           // Aparición progresiva de las zonas geográficas.
           const mapArtwork = mapRouteRef.current.closest(
             `.${styles.mapArtwork}`,
@@ -555,7 +596,47 @@ function Demo() {
             )
           })
 
-          return () => { intro.kill(); transition.scrollTrigger?.kill(); transition.kill() }
+          // Animación de contadores en casos de éxito.
+          const metrics = gsap.utils.toArray('[data-value]')
+          
+          const metricsObserver = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return
+          
+                const metric = entry.target
+                const targetValue = Number(metric.dataset.value)
+                const counter = { value: 0 }
+          
+                const sign = targetValue < 0 ? '-' : targetValue > 0 ? '+' : ''
+          
+                gsap.to(counter, {
+                  value: targetValue,
+                  duration: 1,
+                  ease: 'power2.out',
+                  snap: { value: 1 },
+                  onUpdate: () => {
+                    metric.textContent =
+                      `${sign}${Math.abs(Math.round(counter.value))}%`
+                  },
+                })
+          
+                metricsObserver.unobserve(metric)
+              })
+            },
+            {
+              threshold: 0.5,
+            },
+          )
+          
+          metrics.forEach((metric) => metricsObserver.observe(metric))
+
+          return () => {
+            metricsObserver.disconnect()
+            intro.kill()
+            transition.scrollTrigger?.kill()
+            transition.kill()
+          }
         },
       )
 
@@ -694,6 +775,10 @@ function Demo() {
               <div className={styles.categoriesText}>
                 <h2 className={styles.categoriesTitle}>CATEGORIAS DE FORMACIÓN</h2>
                 <p className={styles.categoriesSubtitle}>Diseñamos programas que combinan teoría y práctica para preparar equipos con las habilidades que el mercado laboral demanda.</p>
+                <a href="#cursos" className={styles.categoriesCta}>
+                  EXPLORAR CURSOS
+                  <span aria-hidden="true">→</span>
+                </a>
               </div>
               <div className={styles.categoriesGridViewport} ref={categoriesGridViewportRef}>
                 <div className={styles.categoriesGrid} ref={categoriesGridRef}>
@@ -761,11 +846,29 @@ function Demo() {
         {/* TEXTO INSTITUCIONAL: CAPA INDEPENDIENTE */}
         <div className={styles.sceneFourText} ref={sceneFourTextRef}>
           <h2 className={styles.sceneFourTitle}>
-            EL PODER DE LAS CAPACITACIONES EFECTIVAS
+            APRENDIZAJE ORIENTADO A RESULTADOS
           </h2>
           <p className={styles.sceneFourParagraph}>
-            Con más de 15 años de experiencia, hemos ayudado a cientos de empresas
-            a alcanzar sus metas. ¿Está listo para llevar su negocio al siguiente nivel?
+            Nuestro enfoque combina contenidos relevantes, metodologías prácticas y
+            experiencias de aprendizaje que promueven la participación activa.
+            Buscamos que los participantes no solo incorporen nuevos conocimientos,
+            sino que también puedan transformarlos en herramientas útiles para enfrentar
+            situaciones reales de su entorno laboral.
+          </p>
+          
+          <p className={styles.sceneFourParagraph}>
+            Entendemos que una capacitación efectiva no termina cuando finaliza un curso.
+            Su verdadero valor se encuentra en la posibilidad de aplicar lo aprendido,
+            mejorar las prácticas de trabajo y generar cambios positivos que contribuyan
+            al desarrollo de las personas y de la organización.
+          </p>
+          
+          <p className={styles.sceneFourParagraph}>
+            Cada programa de capacitación se desarrolla con el propósito de generar aprendizajes
+            relevantes y aplicables al entorno laboral. A través de contenidos claros,
+            metodologías prácticas y experiencias participativas, buscamos que cada persona pueda
+            incorporar nuevos conocimientos, fortalecer sus habilidades y trasladar lo aprendido
+            a sus tareas cotidianas.
           </p>
           <p className={styles.sceneFourParagraphSecondary}>
             Contáctenos hoy para una consulta gratuita y descubra cómo podemos
@@ -966,6 +1069,127 @@ function Demo() {
                 Zona Austral
               </span>
             </div>
+
+            {/* CASOS DE ÉXITO */}
+            <section
+              className={styles.successStories}
+              aria-labelledby="success-stories-title"
+            >
+              <header className={styles.successStoriesHeader}>
+                <span className={styles.successStoriesEyebrow}>
+                  RESULTADOS QUE IMPULSAN
+                </span>
+
+                <h2 id="success-stories-title">
+                  CASOS DE ÉXITO
+                </h2>
+
+                <p>
+                  Acompañamos a las organizaciones a desarrollar
+                  el talento de sus equipos y alcanzar nuevos objetivos.
+                </p>
+
+                <span className={styles.successStoriesDisclaimer}>
+                  Resultados ilustrativos
+                </span>
+              </header>
+
+              <div className={styles.successStoriesGrid}>
+                <article className={styles.successStoryCard}>
+                  <span className={styles.successStoryCategory}>
+                    EMPRESA DE SERVICIOS
+                  </span>
+
+                  <strong
+                    className={styles.successStoryMetric}
+                    data-value="-42"
+                  >
+                    0%
+                  </strong>
+
+                  <h3>
+                    Menos tiempo de capacitación
+                  </h3>
+
+                  <p>
+                    <strong>Desafío:</strong> procesos de inducción
+                    extensos y poco estandarizados.
+                  </p>
+
+                  <p>
+                    <strong>Solución:</strong> implementación de
+                    programas de formación estructurados y adaptados
+                    a cada equipo.
+                  </p>
+
+                  <span className={styles.successStoryResult}>
+                    Mayor eficiencia en la incorporación de personal.
+                  </span>
+                </article>
+
+                <article className={styles.successStoryCard}>
+                  <span className={styles.successStoryCategory}>
+                    COMERCIO Y RETAIL
+                  </span>
+
+                  <strong
+                    className={styles.successStoryMetric}
+                    data-value="31"
+                  >
+                    0%
+                  </strong>
+
+                  <h3>
+                    Mejora en el desempeño comercial
+                  </h3>
+
+                  <p>
+                    <strong>Desafío:</strong> diferencias en el
+                    conocimiento de productos y atención al cliente.
+                  </p>
+
+                  <p>
+                    <strong>Solución:</strong> capacitación en
+                    habilidades comerciales y atención al cliente.
+                  </p>
+
+                  <span className={styles.successStoryResult}>
+                    Equipos más preparados y seguros.
+                  </span>
+                </article>
+
+                <article className={styles.successStoryCard}>
+                  <span className={styles.successStoryCategory}>
+                    INSTITUCIÓN EDUCATIVA
+                  </span>
+
+                  <strong
+                    className={styles.successStoryMetric}
+                    data-value="94"
+                  >
+                    0%
+                  </strong>
+
+                  <h3>
+                    Finalización de capacitaciones
+                  </h3>
+
+                  <p>
+                    <strong>Desafío:</strong> baja participación
+                    y continuidad en los procesos formativos.
+                  </p>
+
+                  <p>
+                    <strong>Solución:</strong> itinerarios de
+                    aprendizaje y seguimiento del progreso.
+                  </p>
+
+                  <span className={styles.successStoryResult}>
+                    Mayor compromiso con el aprendizaje.
+                  </span>
+                </article>
+              </div>
+            </section>
            
             {/* FOOTER: CONTINUIDAD DE LA ESCENA 5 */}
             <footer className={styles.footer} id="contacto">
