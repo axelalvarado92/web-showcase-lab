@@ -856,25 +856,16 @@ function Demo() {
             situaciones reales de su entorno laboral.
           </p>
           
-          <p className={styles.sceneFourParagraph}>
-            Entendemos que una capacitación efectiva no termina cuando finaliza un curso.
-            Su verdadero valor se encuentra en la posibilidad de aplicar lo aprendido,
-            mejorar las prácticas de trabajo y generar cambios positivos que contribuyan
-            al desarrollo de las personas y de la organización.
-          </p>
-          
-          <p className={styles.sceneFourParagraph}>
-            Cada programa de capacitación se desarrolla con el propósito de generar aprendizajes
-            relevantes y aplicables al entorno laboral. A través de contenidos claros,
-            metodologías prácticas y experiencias participativas, buscamos que cada persona pueda
-            incorporar nuevos conocimientos, fortalecer sus habilidades y trasladar lo aprendido
-            a sus tareas cotidianas.
-          </p>
           <p className={styles.sceneFourParagraphSecondary}>
             Contáctenos hoy para una consulta gratuita y descubra cómo podemos
             personalizar nuestras capacitaciones para satisfacer las necesidades
             específicas de su empresa.
           </p>
+
+          <a href="#contacto" className={styles.sceneFourCta}>
+            CONTÁCTANOS
+            <span aria-hidden="true">→</span>
+          </a>
         </div>
 
         {/* ESCENA 1: telón que se desplaza hacia arriba */}
