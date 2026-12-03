@@ -244,7 +244,7 @@
   }
 
   .signImage {
-    object-position: center 35%;
+    object-position: center 16%;
   }
 
   .signOverlay {
@@ -1176,8 +1176,13 @@
 
 @media (max-width: 767px) {
   .sceneFourText {
+    top: 50%;
+    bottom: auto;
+    left: 50%;
     width: 90%;
-    padding: 2rem 0 2.5rem;
+    padding: 2rem 0;
+    text-align: center;
+    transform: translate(-50%, -50%);
   }
 
   .sceneFourTitle {
@@ -1187,6 +1192,10 @@
   .sceneFourParagraph,
   .sceneFourParagraphSecondary {
     font-size: clamp(1rem, 4vw, 1.2rem);
+  }
+
+  .sceneFourCta {
+    align-self: center;
   }
 }
 
