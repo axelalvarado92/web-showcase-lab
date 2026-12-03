@@ -773,7 +773,7 @@ function Demo() {
             {/* CATEGORÍAS DE FORMACIÓN */}
             <section className={styles.categoriesSection} aria-label="Categorias de formación" ref={categoriesSectionRef}>
               <div className={styles.categoriesText}>
-                <h2 className={styles.categoriesTitle}>CATEGORIAS DE FORMACIÓN</h2>
+                <h2 className={styles.categoriesTitle}>CATEGORIAS DE  <span className={styles.titleUnderline}>FORMACIÓN</span></h2>
                 <p className={styles.categoriesSubtitle}>Diseñamos programas que combinan teoría y práctica para preparar equipos con las habilidades que el mercado laboral demanda.</p>
                 <a href="#cursos" className={styles.categoriesCta}>
                   EXPLORAR CURSOS
@@ -1072,7 +1072,7 @@ function Demo() {
                 </span>
 
                 <h2 id="success-stories-title">
-                  CASOS DE ÉXITO
+                  CASOS DE <span className={styles.titleUnderline}>ÉXITO</span>
                 </h2>
 
                 <p>
@@ -1099,7 +1099,7 @@ function Demo() {
                   </strong>
 
                   <h3>
-                    Menos tiempo de capacitación
+                    Menos tiempo de <span className={styles.titleUnderline}>capacitación</span>
                   </h3>
 
                   <p>
@@ -1131,7 +1131,7 @@ function Demo() {
                   </strong>
 
                   <h3>
-                    Mejora en el desempeño comercial
+                    Mejora en el desempeño <span className={styles.titleUnderline}>comercial</span>
                   </h3>
 
                   <p>
@@ -1162,7 +1162,7 @@ function Demo() {
                   </strong>
 
                   <h3>
-                    Finalización de capacitaciones
+                    Finalización de <span className={styles.titleUnderline}>capacitaciones</span>
                   </h3>
 
                   <p>
