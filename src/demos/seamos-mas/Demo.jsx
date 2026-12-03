@@ -872,7 +872,7 @@ function Demo() {
         <section className={styles.curtain} ref={curtainRef}>
           <video
             className={styles.background}
-            src={`${ASSETS}/videos/video-corporativo1.mp4`}
+            src={`${ASSETS}/videos/video-corporativo1-1080.mp4`}
             autoPlay
             muted
             loop
