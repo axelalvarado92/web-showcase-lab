@@ -1349,6 +1349,7 @@
   }
 }
 
+/* SUBRAYADO AZUL */
 .titleUnderline {
   position: relative;
   display: inline-block;
@@ -1374,6 +1375,38 @@
 }
 
 .titleUnderline::after {
+  bottom: -0.2em;
+  left: 4%;
+  width: 59%;
+  transform: rotate(-1deg);
+}
+
+/* SUBRAYADO NARANJA */
+.titleUnderlineOrange {
+  position: relative;
+  display: inline-block;
+  white-space: nowrap;
+  color: #ea9028;
+}
+
+.titleUnderlineOrange::before,
+.titleUnderlineOrange::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  width: 62%;
+  height: 0.12em;
+  border-bottom: 2px solid #ea9028;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.titleUnderlineOrange::before {
+  bottom: -0.12em;
+  transform: rotate(-2deg);
+}
+
+.titleUnderlineOrange::after {
   bottom: -0.2em;
   left: 4%;
   width: 59%;

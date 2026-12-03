@@ -846,7 +846,7 @@ function Demo() {
         {/* TEXTO INSTITUCIONAL: CAPA INDEPENDIENTE */}
         <div className={styles.sceneFourText} ref={sceneFourTextRef}>
           <h2 className={styles.sceneFourTitle}>
-            APRENDIZAJE ORIENTADO A RESULTADOS
+            APRENDIZAJE ORIENTADO A <span className={styles.titleUnderlineOrange}>RESULTADOS</span>
           </h2>
           <p className={styles.sceneFourParagraph}>
             Nuestro enfoque combina contenidos relevantes, metodologías prácticas y
@@ -891,7 +891,7 @@ function Demo() {
           
                 <span className={styles.lineMask}>
                   <span className="hero-line">
-                    MUNDO LABORAL
+                    MUNDO <span className={styles.titleUnderlineOrange}>LABORAL</span>
                   </span>
                 </span>
               </h1>
