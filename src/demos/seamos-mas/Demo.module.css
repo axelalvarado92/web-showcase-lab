@@ -196,11 +196,6 @@
   line-height: 1.15;
 }
 
-.signLeft,
-.signRight {
-  will-change: transform, opacity;
-}
-
 .signCenter {
   /* La tarjeta central conserva la misma proporción. */
 }
@@ -260,6 +255,9 @@
   .signOverlay h3 {
     max-width: 85%;
     font-size: clamp(1rem, 4vw, 1.3rem);
+  }
+  .signSurface {
+    will-change: auto;
   }
 }
 

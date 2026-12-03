@@ -355,7 +355,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            3.7,
+            2.8,
           )
 
           // t=6.0 → t=9.6: 7 category cards ascend inside the viewport.
@@ -367,10 +367,10 @@ function Demo() {
                 categoriesGridRef.current.scrollHeight -
                 categoriesGridViewportRef.current.clientHeight
               ),
-              duration: 3.1,
+              duration: 3,
               ease: 'none',
             },
-            6.0,
+            4.7,
           )
 
           // t=9.6: track continues up to reveal metricsSection.
@@ -384,7 +384,7 @@ function Demo() {
               duration: 1.6,
               ease: 'none',
             },
-            9.6,
+            8.3,
           )
 
           // t=11.2: metrics enter with a soft entrance.
@@ -398,7 +398,7 @@ function Demo() {
               stagger: 0.15,
               ease: 'power2.out',
             },
-            11.2,
+            10.2,
           )
 
           // Las líneas comienzan separadas y se acomodan al entrar la escena.
