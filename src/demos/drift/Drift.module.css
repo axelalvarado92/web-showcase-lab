@@ -189,7 +189,7 @@
   padding: clamp(18px, 2vw, 30px);
   overflow: hidden;
   border: 0;
-  border-radius: 2px;
+  border-radius: 18px;
   background: var(--card-color);
   color: var(--card-text-color);
   text-align: left;
