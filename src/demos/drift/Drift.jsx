@@ -1,9 +1,49 @@
-import { useLayoutEffect, useRef } from 'react'
+
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import styles from './Drift.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
+
+const services = [
+  {
+    id: 'web',
+    number: '01',
+    name: 'Diseño web',
+    color: '#176B50',
+    textColor: '#FFFFFF',
+    type: 'image',
+    src: '/demos/drift/images/diseñoweb.jpg',
+  },
+  {
+    id: 'creative',
+    number: '02',
+    name: 'Diseño creativo',
+    color: '#EBCB45',
+    textColor: '#171717',
+    type: 'image',
+    src: '/demos/drift/images/diseño-creativo.jpg',
+  },
+  {
+    id: 'marketing',
+    number: '03',
+    name: 'Marketing digital',
+    color: '#E8E8E8',
+    textColor: '#171717',
+    type: 'image',
+    src: '/demos/drift/images/marketing-digital.jpg',
+  },
+  {
+    id: 'motion-graphics',
+    number: '04',
+    name: 'Motion graphics',
+    color: '#D8D8D8',
+    textColor: '#171717',
+    type: 'video',
+    src: '/demos/drift/videos/motion-graphics.mp4',
+  },
+]
 
 function Drift() {
   const sectionRef = useRef(null)
@@ -11,6 +51,26 @@ function Drift() {
   const rightCurtainRef = useRef(null)
   const nextSceneRef = useRef(null)
   const sceneContentRef = useRef(null)
+  const motionVideoRef = useRef(null)
+  const servicesSceneRef = useRef(null)
+
+  const [activeService, setActiveService] = useState(null)
+
+  // Controla la reproducción del video de Motion Graphics.
+  useEffect(() => {
+    const video = motionVideoRef.current
+
+    if (!video) return
+
+    if (activeService === 'motion-graphics') {
+      video.play().catch(() => {
+        // La reproducción puede estar bloqueada por el navegador.
+      })
+    } else {
+      video.pause()
+      video.currentTime = 0
+    }
+  }, [activeService])
 
   useLayoutEffect(() => {
     const section = sectionRef.current
@@ -24,7 +84,6 @@ function Drift() {
     if (prefersReducedMotion) return
 
     const context = gsap.context(() => {
-      // Primera escena: cortinas ligeramente separadas.
       gsap.set(leftCurtainRef.current, {
         xPercent: -8,
       })
@@ -33,23 +92,26 @@ function Drift() {
         xPercent: 8,
       })
 
-      // Segunda escena: cortina inicialmente fuera de pantalla.
       gsap.set(nextSceneRef.current, {
         xPercent: 100,
+      })
+
+      gsap.set(servicesSceneRef.current, {
+        autoAlpha: 0,
       })
 
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=250%',
+          end: '+=460%',
           scrub: 1,
           pin: true,
           anticipatePin: 1,
         },
       })
 
-      // 1. Revelar el video.
+      // ESCENA 1: apertura de las cortinas.
       timeline
         .to(
           leftCurtainRef.current,
@@ -70,7 +132,7 @@ function Drift() {
           0
         )
 
-      // 2. La nueva cortina cubre el video desde la derecha.
+      // ESCENA 2: entrada de la cortina desde la derecha.
       timeline.to(
         nextSceneRef.current,
         {
@@ -81,7 +143,7 @@ function Drift() {
         1.1
       )
 
-      // 3. El contenido se desplaza a otra velocidad.
+      // El contenido acompaña la entrada a otra velocidad.
       timeline.fromTo(
         sceneContentRef.current,
         {
@@ -96,10 +158,88 @@ function Drift() {
         },
         1.55
       )
+
+      // La escena 3 queda visible debajo del telón,
+      // cubriendo el video antes de que comience a levantarse.
+      timeline.set(
+        servicesSceneRef.current,
+        {
+          autoAlpha: 1,
+        },
+        2.4
+      )
+
+      // ESCENA 2 → 3: levantamiento irregular del telón.
+      // Primer punto: aparece la primera arista.
+      timeline.to(
+        nextSceneRef.current,
+        {
+          clipPath:
+            'polygon(16.6667% 0%, 100% 0%, 100% 100%, 70% 55%, 35% 100%, 0% 100%)',
+          ease: 'none',
+          duration: 0.35,
+        },
+        2.8
+      )
+
+      // Segundo punto: se modifica la silueta.
+      timeline.to(
+        nextSceneRef.current,
+        {
+          clipPath:
+            'polygon(16.6667% 0%, 100% 0%, 100% 100%, 70% 55%, 35% 48%, 0% 100%)',
+          ease: 'none',
+          duration: 0.35,
+        },
+        3.15
+      )
+
+      // Finalmente, todo el telón asciende.
+      timeline.to(
+        nextSceneRef.current,
+        {
+          clipPath:
+            'polygon(16.6667% 0%, 100% 0%, 100% 0%, 70% 0%, 35% 0%, 0% 0%)',
+          ease: 'none',
+          duration: 1.1,
+        },
+        3.5
+      )
+
+      // El texto sube más lentamente que el borde del telón.
+      timeline.to(
+        sceneContentRef.current,
+        {
+          y: -130,
+          ease: 'none',
+          duration: 1.8,
+        },
+        2.8
+      )
     }, section)
 
     return () => context.revert()
   }, [])
+
+  function handleServicePointerEnter(service, event) {
+    if (event.pointerType === 'mouse') {
+      setActiveService(service.id)
+    }
+  }
+
+  function handleServicePointerLeave(event) {
+    if (event.pointerType === 'mouse') {
+      setActiveService(null)
+    }
+  }
+
+  function handleServiceClick(serviceId) {
+    if (window.matchMedia('(hover: none)').matches) {
+      setActiveService((current) =>
+        current === serviceId ? null : serviceId
+      )
+    }
+  }
 
   return (
     <main className={styles.page}>
@@ -123,7 +263,7 @@ function Drift() {
           />
         </video>
 
-        {/* Cortinas de la primera escena */}
+        {/* Primera escena: cortinas de apertura */}
         <div
           ref={leftCurtainRef}
           className={`${styles.curtain} ${styles.curtainLeft}`}
@@ -136,7 +276,7 @@ function Drift() {
           aria-hidden="true"
         />
 
-        {/* Segunda escena */}
+        {/* Segunda escena: telón editorial */}
         <div
           ref={nextSceneRef}
           className={styles.nextScene}
@@ -171,6 +311,78 @@ function Drift() {
                 <span aria-hidden="true">↗</span>
               </a>
             </div>
+          </div>
+        </div>
+
+        {/* Tercera escena: servicios */}
+        <div
+            ref={servicesSceneRef}
+            className={styles.servicesScene}
+          >
+          <header className={styles.servicesHeader}>
+            <h2>Nuestros servicios</h2>
+            <span>WHAT WE DO — 01/04</span>
+          </header>
+
+          <div className={styles.servicesGrid}>
+            {services.map((service) => {
+              const isActive = activeService === service.id
+
+              return (
+                <button
+                  key={service.id}
+                  type="button"
+                  className={`${styles.serviceCard} ${
+                    isActive ? styles.serviceCardActive : ''
+                  }`}
+                  style={{
+                    '--card-color': service.color,
+                    '--card-text-color': service.textColor,
+                  }}
+                  aria-pressed={isActive}
+                  onPointerEnter={(event) =>
+                    handleServicePointerEnter(service, event)
+                  }
+                  onPointerLeave={handleServicePointerLeave}
+                  onFocus={() => setActiveService(service.id)}
+                  onBlur={() => setActiveService(null)}
+                  onClick={() => handleServiceClick(service.id)}
+                >
+                  {service.type === 'image' ? (
+                    <img
+                      className={styles.serviceMedia}
+                      src={service.src}
+                      alt=""
+                      loading="lazy"
+                      aria-hidden="true"
+                    />
+                  ) : (
+                    <video
+                      ref={motionVideoRef}
+                      className={styles.serviceMedia}
+                      src={service.src}
+                      muted
+                      loop
+                      playsInline
+                      preload="metadata"
+                      aria-hidden="true"
+                    />
+                  )}
+
+                  <span className={styles.serviceNumber}>
+                    {service.number}
+                  </span>
+
+                  <span className={styles.serviceName}>
+                    {service.name}
+                  </span>
+
+                  <span className={styles.serviceArrow} aria-hidden="true">
+                    ↗
+                  </span>
+                </button>
+              )
+            })}
           </div>
         </div>
       </section>
