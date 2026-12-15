@@ -1,0 +1,178 @@
+.page {
+  min-height: 100vh;
+  background: #e9e2d5;
+  color: #171717;
+}
+
+.hero {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  isolation: isolate;
+  background: #171717;
+}
+
+.video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Primera escena: cortinas diagonales */
+
+.curtain {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 50%;
+  z-index: 2;
+  background: #e9e2d5;
+  will-change: transform;
+}
+
+.curtainLeft {
+  left: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    88% 100%,
+    0 100%
+  );
+}
+
+.curtainRight {
+  right: 0;
+  clip-path: polygon(
+    0 0,
+    100% 0,
+    100% 100%,
+    12% 100%
+  );
+}
+
+/* Segunda escena: cortina que entra desde la derecha */
+
+.nextScene {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 120%;
+  height: 100%;
+  z-index: 3;
+  background: #e9e2d5;
+  clip-path: polygon(
+    16.6667% 0,
+    100% 0,
+    100% 100%,
+    0 100%
+  );
+  will-change: transform;
+}
+
+/* Contenido de la segunda escena */
+
+.sceneContent {
+  width: 83.3333%;
+  height: 100%;
+  margin-left: 16.6667%;
+  padding: clamp(30px, 6vw, 100px);
+  display: grid;
+  grid-template-columns: 1fr 0.75fr;
+  align-items: center;
+  gap: clamp(30px, 6vw, 100px);
+  will-change: transform, opacity;
+}
+
+.sceneTitle h1 {
+  margin: 0;
+  font-size: clamp(3.5rem, 8.5vw, 10rem);
+  line-height: 0.82;
+  letter-spacing: -0.075em;
+  font-weight: 800;
+}
+
+.sceneDescription {
+  max-width: 460px;
+  justify-self: end;
+}
+
+.sceneDescription p {
+  margin: 0 0 35px;
+  font-size: clamp(1rem, 1.5vw, 1.35rem);
+  line-height: 1.5;
+}
+
+.portfolioLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding-bottom: 8px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+  text-transform: uppercase;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  transition: opacity 0.25s ease;
+}
+
+.portfolioLink:hover {
+  opacity: 0.55;
+}
+
+.portfolioLink span {
+  font-size: 1.2rem;
+}
+
+/* Responsive */
+
+@media (max-width: 768px) {
+  .video {
+    object-position: center;
+  }
+
+  .sceneContent {
+    grid-template-columns: 1fr;
+    align-content: center;
+    gap: 40px;
+    padding: 30px;
+  }
+
+  .sceneTitle h1 {
+    font-size: clamp(3.5rem, 13vw, 6rem);
+  }
+
+  .sceneDescription {
+    justify-self: start;
+    max-width: 420px;
+  }
+
+  .sceneDescription p {
+    font-size: 1rem;
+    margin-bottom: 25px;
+  }
+}
+
+/* Accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain {
+    display: none;
+  }
+
+  .nextScene {
+    transform: translateX(-16.6667%);
+  }
+
+  .sceneContent {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+}
