@@ -67,15 +67,16 @@
   height: 100%;
   z-index: 5;
   background: #e9e2d5;
-  clip-path: polygon(
-    16.6667% 0,
-    100% 0,
-    100% 100%,
-    70% 100%,
-    35% 100%,
-    0 100%
-  );
-  will-change: transform, clip-path;
+  clip-path: url(#nextSceneWaveClip);
+  will-change: transform;
+}
+
+.clipDefinitions {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
 }
 
 .sceneContent {

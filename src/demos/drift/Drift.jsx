@@ -54,6 +54,8 @@ function Drift() {
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
   const scene1ContentRef = useRef(null)
+  const wavePathRef = useRef(null)
+  
 
   const [activeService, setActiveService] = useState(null)
 
@@ -190,37 +192,60 @@ function Drift() {
         2.4
       )
 
-      // ESCENA 2 → 3: levantamiento irregular del telón.
-      // Primer punto: aparece la primera arista.
+      // ESCENA 2 → 3: primera elevación de la ola.
       timeline.to(
-        nextSceneRef.current,
+        wavePathRef.current,
         {
-          clipPath:
-            'polygon(16.6667% 0%, 100% 0%, 100% 100%, 70% 55%, 35% 100%, 0% 100%)',
+          attr: {
+            d: `
+              M 0.166667 0
+              L 1 0
+              L 1 1
+              C 0.82 0.78, 0.68 0.68, 0.52 0.72
+              C 0.34 0.76, 0.18 0.95, 0 1
+              Z
+            `,
+          },
           ease: 'none',
           duration: 0.35,
         },
         2.8
       )
-
-      // Segundo punto: se modifica la silueta.
+      
+      // La onda continúa elevándose.
       timeline.to(
-        nextSceneRef.current,
+        wavePathRef.current,
         {
-          clipPath:
-            'polygon(16.6667% 0%, 100% 0%, 100% 100%, 70% 55%, 35% 48%, 0% 100%)',
+          attr: {
+            d: `
+              M 0.166667 0
+              L 1 0
+              L 1 1
+              C 0.82 0.75, 0.68 0.63, 0.52 0.67
+              C 0.34 0.72, 0.18 0.86, 0 0.92
+              Z
+            `,
+          },
           ease: 'none',
           duration: 0.35,
         },
         3.15
       )
-
-      // Finalmente, todo el telón asciende.
+      
+      // Finalmente, el telón desaparece hacia arriba.
       timeline.to(
-        nextSceneRef.current,
+        wavePathRef.current,
         {
-          clipPath:
-            'polygon(16.6667% 0%, 100% 0%, 100% 0%, 70% 0%, 35% 0%, 0% 0%)',
+          attr: {
+            d: `
+              M 0.166667 0
+              L 1 0
+              L 1 0
+              C 0.75 0, 0.5 0, 0.25 0
+              C 0.15 0, 0.05 0, 0 0
+              Z
+            `,
+          },
           ease: 'none',
           duration: 1.1,
         },
@@ -325,7 +350,31 @@ function Drift() {
         <div
           ref={nextSceneRef}
           className={styles.nextScene}
-        >
+        ><svg
+            className={styles.clipDefinitions}
+            aria-hidden="true"
+          >
+            <defs>
+              <clipPath
+                id="nextSceneWaveClip"
+                clipPathUnits="objectBoundingBox"
+              >
+                <path
+                  ref={wavePathRef}
+                  d="
+                    M 0.166667 0
+                    L 1 0
+                    L 1 1
+                    C 0.75 1, 0.5 1, 0.25 1
+                    C 0.15 1, 0.05 1, 0 1
+                    Z
+                  "
+                />
+              </clipPath>
+            </defs>
+          </svg>
+
+
           <div
             ref={sceneContentRef}
             className={styles.sceneContent}
