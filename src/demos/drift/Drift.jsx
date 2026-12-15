@@ -53,6 +53,7 @@ function Drift() {
   const sceneContentRef = useRef(null)
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
+  const scene1ContentRef = useRef(null)
 
   const [activeService, setActiveService] = useState(null)
 
@@ -132,6 +133,17 @@ function Drift() {
           0
         )
 
+      // El texto cambia de oscuro a claro mientras se abre el video.
+      timeline.to(
+        scene1ContentRef.current,
+        {
+          color: '#f5f1e8',
+          ease: 'none',
+          duration: 1,
+        },
+        0
+      )
+
       // ESCENA 2: entrada de la cortina desde la derecha.
       timeline.to(
         nextSceneRef.current,
@@ -165,6 +177,15 @@ function Drift() {
         servicesSceneRef.current,
         {
           autoAlpha: 1,
+        },
+        2.4
+      )
+
+      // El texto de la escena 1 desaparece definitivamente.
+      timeline.set(
+        scene1ContentRef.current,
+        {
+          autoAlpha: 0,
         },
         2.4
       )
@@ -275,6 +296,30 @@ function Drift() {
           className={`${styles.curtain} ${styles.curtainRight}`}
           aria-hidden="true"
         />
+
+        {/* Texto de la primera escena */}
+        <div
+          ref={scene1ContentRef}
+          className={styles.scene1Content}
+        >
+          <span className={styles.scene1Eyebrow}>
+            INDEPENDENT CREATIVE STUDIO
+          </span>
+        
+          <h2 className={styles.scene1Title}>
+            Design with a
+            <br />
+            sense of freedom
+          </h2>
+        
+          <p className={styles.scene1Description}>
+            Brand identity, digital design and visual storytelling
+          </p>
+        
+          <a href="#contact" className={styles.scene1Link}>
+            LET'S TALK <span aria-hidden="true">↗</span>
+          </a>
+        </div>
 
         {/* Segunda escena: telón editorial */}
         <div
