@@ -54,7 +54,6 @@ function Drift() {
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
   const scene1ContentRef = useRef(null)
-  const wavePathRef = useRef(null)
   const muralSceneRef = useRef(null)
   const muralImageRef = useRef(null)
   const muralHorizontalLineRef = useRef(null)
@@ -270,64 +269,15 @@ function Drift() {
         2.4
       )
 
-      // ESCENA 2 → 3: primera elevación de la ola.
+      // ESCENA 2 → 3: el telón completo sube verticalmente.
       timeline.to(
-        wavePathRef.current,
+        nextSceneRef.current,
         {
-          attr: {
-            d: `
-              M 0.166667 0
-              L 1 0
-              L 1 1
-              C 0.82 0.78, 0.68 0.68, 0.52 0.72
-              C 0.34 0.76, 0.18 0.95, 0 1
-              Z
-            `,
-          },
+          yPercent: -100,
           ease: 'none',
-          duration: 0.35,
+          duration: 1.8,
         },
         2.8
-      )
-      
-      // La onda continúa elevándose.
-      timeline.to(
-        wavePathRef.current,
-        {
-          attr: {
-            d: `
-              M 0.166667 0
-              L 1 0
-              L 1 1
-              C 0.82 0.75, 0.68 0.63, 0.52 0.67
-              C 0.34 0.72, 0.18 0.86, 0 0.92
-              Z
-            `,
-          },
-          ease: 'none',
-          duration: 0.35,
-        },
-        3.15
-      )
-      
-      // Finalmente, el telón desaparece hacia arriba.
-      timeline.to(
-        wavePathRef.current,
-        {
-          attr: {
-            d: `
-              M 0.166667 0
-              L 1 0
-              L 1 0
-              C 0.75 0, 0.5 0, 0.25 0
-              C 0.15 0, 0.05 0, 0 0
-              Z
-            `,
-          },
-          ease: 'none',
-          duration: 1.1,
-        },
-        3.5
       )
 
       // El texto sube más lentamente que el borde del telón.
@@ -552,31 +502,7 @@ function Drift() {
         <div
           ref={nextSceneRef}
           className={styles.nextScene}
-        ><svg
-            className={styles.clipDefinitions}
-            aria-hidden="true"
-          >
-            <defs>
-              <clipPath
-                id="nextSceneWaveClip"
-                clipPathUnits="objectBoundingBox"
-              >
-                <path
-                  ref={wavePathRef}
-                  d="
-                    M 0.166667 0
-                    L 1 0
-                    L 1 1
-                    C 0.75 1, 0.5 1, 0.25 1
-                    C 0.15 1, 0.05 1, 0 1
-                    Z
-                  "
-                />
-              </clipPath>
-            </defs>
-          </svg>
-
-
+        >
           <div
             ref={sceneContentRef}
             className={styles.sceneContent}

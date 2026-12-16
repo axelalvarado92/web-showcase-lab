@@ -127,16 +127,7 @@
   height: 100%;
   z-index: 5;
   background: #e9e2d5;
-  clip-path: url(#nextSceneWaveClip);
   will-change: transform;
-}
-
-.clipDefinitions {
-  position: absolute;
-  width: 0;
-  height: 0;
-  overflow: hidden;
-  pointer-events: none;
 }
 
 .sceneContent {
