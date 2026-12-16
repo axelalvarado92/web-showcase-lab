@@ -57,6 +57,66 @@
   );
 }
 
+/* PRIMERA ESCENA: TEXTO EDITORIAL */
+
+.scene1Content {
+  position: absolute;
+  z-index: 4;
+  left: clamp(24px, 6vw, 90px);
+  bottom: clamp(32px, 7vh, 90px);
+  width: min(760px, calc(100% - 48px));
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(12px, 1.5vh, 20px);
+  color: #171717;
+  will-change: color;
+}
+
+.scene1Eyebrow,
+.scene1Description {
+  margin: 0;
+  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
+  line-height: 1.4;
+  font-weight: 500;
+  letter-spacing: 0.04em;
+}
+
+.scene1Eyebrow {
+  text-transform: uppercase;
+}
+
+.scene1Title {
+  margin: 0;
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  font-weight: 700;
+}
+
+.scene1Link {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  margin-top: 8px;
+  padding-bottom: 7px;
+  border-bottom: 1px solid currentColor;
+  color: inherit;
+  text-decoration: none;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  transition: opacity 0.25s ease;
+}
+
+.scene1Link:hover {
+  opacity: 0.6;
+}
+
+.scene1Link span {
+  font-size: 1.1rem;
+}
+
 /* SEGUNDA ESCENA: TELÓN EDITORIAL */
 
 .nextScene {
@@ -291,6 +351,181 @@
   outline-offset: 5px;
 }
 
+/* CUARTA ESCENA: MURAL */
+
+.muralScene {
+  position: absolute;
+  inset: 0;
+  z-index: 4;
+  overflow: hidden;
+  background: #ffffff;
+  will-change: transform;
+}
+
+.muralImage {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  will-change: clip-path;
+}
+
+.muralImageMedia {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* Líneas editoriales */
+
+.muralLine {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  background: rgb(255 255 255 / 75%);
+  pointer-events: none;
+}
+
+.muralLineHorizontal {
+  top: 17%;
+  left: 0;
+  width: 100%;
+  height: 1px;
+}
+
+.muralLineVertical {
+  top: 0;
+  left: 30%;
+  width: 1px;
+  height: 100%;
+}
+
+/* QUINTA ESCENA: EL PROCESO */
+
+.processScene {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  overflow: hidden;
+  background: #ffffff;
+  color: #171717;
+  will-change: transform;
+}
+
+.processContent {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(30px, 5vw, 75px);
+}
+
+.processHeader {
+  max-width: 600px;
+}
+
+.processTitle {
+  margin: 0 0 12px;
+  font-size: clamp(3rem, 6vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.075em;
+  font-weight: 800;
+}
+
+.processHeader p {
+  max-width: 390px;
+  margin: 0;
+  font-size: clamp(0.75rem, 1vw, 0.95rem);
+  line-height: 1.45;
+  color: #555555;
+}
+
+.processTimeline {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  width: 100%;
+  margin-top: 25px;
+  margin-bottom: 35px;
+}
+
+.processBarRow {
+  width: 100%;
+  height: clamp(25px, 3vw, 36px);
+}
+
+.processBar {
+  display: flex;
+  align-items: center;
+  height: 100%;
+  padding: 0 14px;
+  overflow: hidden;
+  background: var(--bar-color);
+  color: var(--bar-text-color);
+  transform-origin: left center;
+  will-change: transform;
+}
+
+.processBar span {
+  white-space: nowrap;
+  font-size: clamp(0.6rem, 0.85vw, 0.78rem);
+  font-weight: 600;
+}
+
+.processBarRow:nth-child(1) .processBar {
+  width: 24%;
+}
+
+.processBarRow:nth-child(2) .processBar {
+  width: 26%;
+  margin-left: 18%;
+}
+
+.processBarRow:nth-child(3) .processBar {
+  width: 31%;
+  margin-left: 37%;
+}
+
+.processBarRow:nth-child(4) .processBar {
+  width: 32%;
+  margin-left: 58%;
+}
+
+.processDescriptions {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: clamp(15px, 2.5vw, 38px);
+  align-items: start;
+}
+
+.processDescription {
+  min-width: 0;
+  overflow: hidden;
+  padding-top: 12px;
+  border-top: 1px solid #d8d8d8;
+  will-change: clip-path;
+}
+
+.processDescription h3 {
+  margin: 0 0 12px;
+  font-size: clamp(0.85rem, 1.15vw, 1.1rem);
+  line-height: 1.15;
+  letter-spacing: -0.04em;
+}
+
+.processDescription p {
+  margin: 0;
+  max-width: 280px;
+  font-size: clamp(0.68rem, 0.8vw, 0.8rem);
+  line-height: 1.5;
+  color: #555555;
+}
+
 /* RESPONSIVE */
 
 @media (max-width: 900px) {
@@ -361,6 +596,42 @@
     right: 16px;
     bottom: 16px;
   }
+
+  .processContent {
+    padding: 24px;
+  }
+  
+  .processTimeline {
+    gap: 8px;
+  }
+  
+  .processBarRow {
+    height: 27px;
+  }
+  
+  .processDescriptions {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px 16px;
+  }
+  
+  .processBarRow:nth-child(1) .processBar {
+    width: 38%;
+  }
+  
+  .processBarRow:nth-child(2) .processBar {
+    width: 42%;
+    margin-left: 16%;
+  }
+  
+  .processBarRow:nth-child(3) .processBar {
+    width: 48%;
+    margin-left: 32%;
+  }
+  
+  .processBarRow:nth-child(4) .processBar {
+    width: 48%;
+    margin-left: 50%;
+  }
 }
 
 @media (max-width: 600px) {
@@ -377,6 +648,27 @@
 
   .scene1Description {
     max-width: 290px;
+  }
+
+  .processContent {
+    padding: 22px;
+  }
+  
+  .processDescriptions {
+    gap: 16px 12px;
+  }
+  
+  .processDescription h3 {
+    font-size: 0.85rem;
+  }
+  
+  .processDescription p {
+    font-size: 0.7rem;
+  }
+  
+  .processBarRow:nth-child(4) .processBar {
+    margin-left: 45%;
+    width: 55%;
   }
 }
 
@@ -426,64 +718,58 @@
   .serviceMedia {
     transition: none;
   }
+  .muralScene {
+    position: relative;
+    min-height: 100svh;
+    transform: none;
+  }
+  
+  .muralImage {
+    clip-path: none;
+  }
+  
+  .muralLineHorizontal {
+    transform: scaleX(1);
+  }
+  
+  .muralLineVertical {
+    transform: scaleY(1);
+  }
+
+  .muralScene {
+    position: relative;
+    min-height: 100svh;
+  }
+  
+  .muralImage {
+    clip-path: none;
+  }
+  
+  .muralLineHorizontal {
+    transform: scaleX(1);
+  }
+  
+  .muralLineVertical {
+    transform: scaleY(1);
+  }
+  
+  .processScene {
+    position: relative;
+    min-height: 100svh;
+  }
+  
+  .processTitle {
+    transform: none;
+    opacity: 1;
+    visibility: visible;
+  }
+  
+  .processBar {
+    transform: scaleX(1);
+  }
+  
+  .processDescription {
+    clip-path: none;
+  }
 }
 
-/* PRIMERA ESCENA: TEXTO EDITORIAL */
-
-.scene1Content {
-  position: absolute;
-  z-index: 4;
-  left: clamp(24px, 6vw, 90px);
-  bottom: clamp(32px, 7vh, 90px);
-  width: min(760px, calc(100% - 48px));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(12px, 1.5vh, 20px);
-  color: #171717;
-  will-change: color;
-}
-
-.scene1Eyebrow,
-.scene1Description {
-  margin: 0;
-  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.scene1Eyebrow {
-  text-transform: uppercase;
-}
-
-.scene1Title {
-  margin: 0;
-  font-size: clamp(2.8rem, 6.5vw, 6rem);
-  line-height: 0.9;
-  letter-spacing: -0.065em;
-  font-weight: 700;
-}
-
-.scene1Link {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  margin-top: 8px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid currentColor;
-  color: inherit;
-  text-decoration: none;
-  font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  transition: opacity 0.25s ease;
-}
-
-.scene1Link:hover {
-  opacity: 0.6;
-}
-
-.scene1Link span {
-  font-size: 1.1rem;
-}
