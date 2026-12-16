@@ -11,7 +11,7 @@ const services = [
     id: 'web',
     number: '01',
     name: 'Diseño web',
-    color: '#176B50',
+    color: '#439a91',
     textColor: '#FFFFFF',
     type: 'image',
     src: '/demos/drift/images/diseñoweb.jpg',
@@ -20,7 +20,7 @@ const services = [
     id: 'creative',
     number: '02',
     name: 'Diseño creativo',
-    color: '#EBCB45',
+    color: '#f9b04c',
     textColor: '#171717',
     type: 'image',
     src: '/demos/drift/images/diseño-creativo.jpg',
@@ -29,7 +29,7 @@ const services = [
     id: 'marketing',
     number: '03',
     name: 'Marketing digital',
-    color: '#E8E8E8',
+    color: '#fcdec4',
     textColor: '#171717',
     type: 'image',
     src: '/demos/drift/images/marketing-digital.jpg',
@@ -38,7 +38,7 @@ const services = [
     id: 'motion-graphics',
     number: '04',
     name: 'Motion graphics',
-    color: '#D8D8D8',
+    color: '#fcdec4',
     textColor: '#171717',
     type: 'video',
     src: '/demos/drift/videos/motion-graphics.mp4',
@@ -72,7 +72,7 @@ function Drift() {
       name: 'Descubrimiento',
       description:
         'Comprendemos el negocio, sus objetivos y las necesidades de las personas para identificar oportunidades.',
-      color: '#176B50',
+      color: '#439a91',
       textColor: '#FFFFFF',
     },
     {
@@ -80,7 +80,7 @@ function Drift() {
       name: 'Estrategia',
       description:
         'Definimos el enfoque, las prioridades y el plan de acción para alcanzar los objetivos establecidos.',
-      color: '#EBCB45',
+      color: '#f9b04c',
       textColor: '#171717',
     },
     {
@@ -88,7 +88,7 @@ function Drift() {
       name: 'Diseño y desarrollo',
       description:
         'Diseñamos y construimos soluciones digitales, cuidando la experiencia, la identidad y el funcionamiento.',
-      color: '#176B50',
+      color: '#439a91',
       textColor: '#FFFFFF',
     },
     {
@@ -96,7 +96,7 @@ function Drift() {
       name: 'Lanzamiento y evolución',
       description:
         'Implementamos la solución, analizamos sus resultados y realizamos mejoras para acompañar su crecimiento.',
-      color: '#EBCB45',
+      color: '#f9b04c',
       textColor: '#171717',
     },
   ]
