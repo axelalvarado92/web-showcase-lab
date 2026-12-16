@@ -11,7 +11,7 @@
   height: 100svh;
   overflow: hidden;
   isolation: isolate;
-  background: #171717;
+  background: #439a91;
 }
 
 .video {
@@ -24,69 +24,108 @@
   object-position: center;
 }
 
-/* PRIMERA ESCENA: CORTINAS DIAGONALES */
+/* PRESENTACIÓN INICIAL DRIFT */
 
-.curtain {
-  z-index: 2;
+.introOverlay {
   position: absolute;
-  top: 0;
-  bottom: 0;
-  width: 50%;
+  inset: 0;
   z-index: 2;
-  background: #e9e2d5;
-  will-change: transform;
+  background: #439a91;
+  will-change: opacity;
 }
 
-.curtainLeft {
-  left: 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    88% 100%,
-    0 100%
-  );
-}
-
-.curtainRight {
-  right: 0;
-  clip-path: polygon(
-    0 0,
-    100% 0,
-    100% 100%,
-    12% 100%
-  );
-}
-
-/* PRIMERA ESCENA: TEXTO EDITORIAL */
-
-.scene1Content {
+.introWater {
   position: absolute;
-  z-index: 4;
+  inset: -20%;
+  opacity: 0.55;
+  background:
+    radial-gradient(
+      ellipse at 20% 35%,
+      rgba(255, 255, 255, 0.24),
+      transparent 35%
+    ),
+    radial-gradient(
+      ellipse at 65% 65%,
+      rgba(255, 255, 255, 0.18),
+      transparent 40%
+    ),
+    radial-gradient(
+      ellipse at 85% 20%,
+      rgba(20, 80, 85, 0.18),
+      transparent 35%
+    );
+  filter: blur(22px);
+  will-change: transform, opacity;
+}
+
+.introParticles {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.introParticle {
+  position: absolute;
+  left: -5%;
+  width: clamp(5px, 0.7vw, 10px);
+  height: clamp(5px, 0.7vw, 10px);
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.8);
+  box-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
+}
+
+.introParticle:nth-child(1) {
+  top: 18%;
+}
+
+.introParticle:nth-child(2) {
+  top: 32%;
+  width: 5px;
+  height: 5px;
+}
+
+.introParticle:nth-child(3) {
+  top: 47%;
+}
+
+.introParticle:nth-child(4) {
+  top: 63%;
+  width: 6px;
+  height: 6px;
+}
+
+.introParticle:nth-child(5) {
+  top: 76%;
+}
+
+.introParticle:nth-child(6) {
+  top: 25%;
+  width: 4px;
+  height: 4px;
+}
+
+.introParticle:nth-child(7) {
+  top: 55%;
+  width: 5px;
+  height: 5px;
+}
+
+.introParticle:nth-child(8) {
+  top: 85%;
+}
+
+.introText {
+  position: absolute;
+  z-index: 1;
   left: clamp(24px, 6vw, 90px);
-  bottom: clamp(32px, 7vh, 90px);
-  width: min(760px, calc(100% - 48px));
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: clamp(12px, 1.5vh, 20px);
-  color: #171717;
-  will-change: color;
+  bottom: clamp(35px, 8vh, 100px);
+  color: #ffffff;
+  will-change: transform, opacity, filter;
 }
 
-.scene1Eyebrow,
-.scene1Description {
-  margin: 0;
-  font-size: clamp(0.7rem, 0.9vw, 0.85rem);
-  line-height: 1.4;
-  font-weight: 500;
-  letter-spacing: 0.04em;
-}
-
-.scene1Eyebrow {
-  text-transform: uppercase;
-}
-
-.scene1Title {
+.introText h2 {
   margin: 0;
   font-size: clamp(2.8rem, 6.5vw, 6rem);
   line-height: 0.9;
@@ -94,27 +133,41 @@
   font-weight: 700;
 }
 
-.scene1Link {
+.introEyebrow {
+  display: block;
+  margin-bottom: 22px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.introTitle {
+  margin: 0;
+  font-size: clamp(2.8rem, 6.5vw, 6rem);
+  line-height: 0.9;
+  letter-spacing: -0.065em;
+  font-weight: 700;
+}
+
+.introDescription {
+  margin: 24px 0 0;
+  font-size: clamp(0.9rem, 1.2vw, 1.1rem);
+  line-height: 1.5;
+  max-width: 420px;
+}
+
+.introLink {
   display: inline-flex;
   align-items: center;
-  gap: 18px;
-  margin-top: 8px;
-  padding-bottom: 7px;
-  border-bottom: 1px solid currentColor;
+  gap: 10px;
+  margin-top: 24px;
   color: inherit;
-  text-decoration: none;
   font-size: 0.8rem;
-  font-weight: 700;
-  letter-spacing: 0.06em;
-  transition: opacity 0.25s ease;
-}
-
-.scene1Link:hover {
-  opacity: 0.6;
-}
-
-.scene1Link span {
-  font-size: 1.1rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  text-transform: uppercase;
 }
 
 /* SEGUNDA ESCENA: TELÓN EDITORIAL */
@@ -650,19 +703,20 @@
 }
 
 @media (max-width: 600px) {
-  .scene1Content {
+
+  .introText {
     left: 24px;
     bottom: 40px;
     width: calc(100% - 48px);
-    gap: 14px;
   }
-
-  .scene1Title {
+  
+  .introTitle {
     font-size: clamp(2.8rem, 11vw, 4.2rem);
   }
-
-  .scene1Description {
-    max-width: 290px;
+  
+  .introDescription {
+    max-width: 320px;
+    font-size: 0.9rem;
   }
 
   .processContent {
@@ -696,8 +750,7 @@
     overflow: visible;
   }
 
-  .video,
-  .curtain {
+  .video {
     display: none;
   }
 

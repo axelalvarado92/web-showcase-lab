@@ -47,15 +47,16 @@ const services = [
 
 function Drift() {
   const sectionRef = useRef(null)
-  const leftCurtainRef = useRef(null)
-  const rightCurtainRef = useRef(null)
   const nextSceneRef = useRef(null)
-  const sceneContentRef = useRef(null)
+  const introOverlayRef = useRef(null)
+  const introWaterRef = useRef(null)
+  const introParticlesRef = useRef([])
+  const introTextRef = useRef(null)
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
   const servicesHeaderRef = useRef(null)
   const serviceCardsRef = useRef([])
-  const scene1ContentRef = useRef(null)
+  const sceneContentRef = useRef(null)
   const muralSceneRef = useRef(null)
   const muralImageRef = useRef(null)
   const muralHorizontalLineRef = useRef(null)
@@ -66,6 +67,7 @@ function Drift() {
   const processDescriptionsRef = useRef([]) 
 
   const [activeService, setActiveService] = useState(null)
+  const [introComplete, setIntroComplete] = useState(false)
   const processSteps = [
     {
       id: 'discovery',
@@ -101,6 +103,141 @@ function Drift() {
     },
   ]
 
+  useLayoutEffect(() => {
+    const prefersReducedMotion = window.matchMedia(
+      '(prefers-reduced-motion: reduce)'
+    ).matches
+  
+    if (prefersReducedMotion) {
+      gsap.set(introOverlayRef.current, {
+        autoAlpha: 1,
+      })
+  
+      gsap.set(introTextRef.current, {
+        autoAlpha: 1,
+        y: 0,
+      })
+  
+      setIntroComplete(true)
+      return
+    }
+  
+    const html = document.documentElement
+    const body = document.body
+  
+    const previousHtmlOverflow = html.style.overflow
+    const previousBodyOverflow = body.style.overflow
+  
+    const unlockScroll = () => {
+      html.style.overflow = previousHtmlOverflow
+      body.style.overflow = previousBodyOverflow
+    }
+  
+    html.style.overflow = 'hidden'
+    body.style.overflow = 'hidden'
+  
+    const context = gsap.context(() => {
+  
+      gsap.set(introOverlayRef.current, {
+        autoAlpha: 1,
+      })
+  
+      gsap.set(introWaterRef.current, {
+        xPercent: -5,
+        scale: 1,
+        autoAlpha: 0.55,
+      })
+  
+      gsap.set(introParticlesRef.current, {
+        x: '-12vw',
+        autoAlpha: 0,
+        scale: 0.65,
+      })
+  
+      gsap.set(introTextRef.current, {
+        y: 24,
+        autoAlpha: 0,
+        filter: 'blur(10px)',
+      })
+  
+      const introTimeline = gsap.timeline({
+        onComplete: () => {
+          unlockScroll()
+          setIntroComplete(true)
+        },
+      })
+  
+      // La textura acuática se desplaza suavemente.
+      introTimeline.to(
+        introWaterRef.current,
+        {
+          xPercent: 10,
+          yPercent: -3,
+          scale: 1.12,
+          autoAlpha: 0.75,
+          duration: 2.7,
+          ease: 'sine.inOut',
+        },
+        0.3
+      )
+  
+      // Las partículas atraviesan la pantalla impulsadas por el viento.
+      introTimeline.to(
+        introParticlesRef.current,
+        {
+          x: '112vw',
+          y: (index) => [-24, 12, -10, 20, -18, 8, -14, 16][index],
+          autoAlpha: 0.6,
+          scale: 1,
+          duration: 2.4,
+          stagger: 0.12,
+          ease: 'power1.out',
+        },
+        0.5
+      )
+  
+      // Desaparece el fondo verde y se revela el video.
+      introTimeline.to(
+        introOverlayRef.current,
+        {
+          autoAlpha: 0,
+          duration: 1.6,
+          ease: 'power2.inOut',
+        },
+        1.5
+      )
+  
+      // Las partículas desaparecen al finalizar la transición.
+      introTimeline.to(
+        introParticlesRef.current,
+        {
+          autoAlpha: 0,
+          duration: 0.5,
+          ease: 'power1.out',
+        },
+        2.8
+      )
+  
+      // El texto aparece cuando el video ya está revelado.
+      introTimeline.to(
+        introTextRef.current,
+        {
+          y: 0,
+          autoAlpha: 1,
+          filter: 'blur(0px)',
+          duration: 0.8,
+          ease: 'power3.out',
+        },
+        3.2
+      )
+    }, sectionRef)
+  
+    return () => {
+      unlockScroll()
+      context.revert()
+    }
+    }, [])
+
   // Controla la reproducción del video de Motion Graphics.
   useEffect(() => {
     const video = motionVideoRef.current
@@ -129,13 +266,6 @@ function Drift() {
     if (prefersReducedMotion) return
 
     const context = gsap.context(() => {
-      gsap.set(leftCurtainRef.current, {
-        xPercent: -8,
-      })
-
-      gsap.set(rightCurtainRef.current, {
-        xPercent: 8,
-      })
 
       gsap.set(nextSceneRef.current, {
         xPercent: 100,
@@ -203,38 +333,6 @@ function Drift() {
         },
       })
 
-      // ESCENA 1: apertura de las cortinas.
-      timeline
-        .to(
-          leftCurtainRef.current,
-          {
-            xPercent: -108,
-            ease: 'none',
-            duration: 1,
-          },
-          0
-        )
-        .to(
-          rightCurtainRef.current,
-          {
-            xPercent: 108,
-            ease: 'none',
-            duration: 1,
-          },
-          0
-        )
-
-      // El texto cambia de oscuro a claro mientras se abre el video.
-      timeline.to(
-        scene1ContentRef.current,
-        {
-          color: '#f5f1e8',
-          ease: 'none',
-          duration: 1,
-        },
-        0
-      )
-
       // ESCENA 2: entrada de la cortina desde la derecha.
       timeline.to(
         nextSceneRef.current,
@@ -271,16 +369,7 @@ function Drift() {
         },
         2.4
       )
-
-      // El texto de la escena 1 desaparece definitivamente.
-      timeline.set(
-        scene1ContentRef.current,
-        {
-          autoAlpha: 0,
-        },
-        2.4
-      )
-
+      
       // ESCENA 2 → 3: el telón completo sube verticalmente.
       timeline.to(
         nextSceneRef.current,
@@ -468,6 +557,10 @@ function Drift() {
     return () => context.revert()
   }, [])
 
+  useEffect(() => {
+    if (introComplete) ScrollTrigger.refresh()
+  }, [introComplete])
+
   function handleServicePointerEnter(service, event) {
     if (event.pointerType === 'mouse') {
       setActiveService(service.id)
@@ -510,39 +603,54 @@ function Drift() {
           />
         </video>
 
-        {/* Primera escena: cortinas de apertura */}
-        <div
-          ref={leftCurtainRef}
-          className={`${styles.curtain} ${styles.curtainLeft}`}
-          aria-hidden="true"
-        />
+        {/* Presentación inicial DRIFT */}
 
-        <div
-          ref={rightCurtainRef}
-          className={`${styles.curtain} ${styles.curtainRight}`}
-          aria-hidden="true"
-        />
+<div
+  ref={introOverlayRef}
+  className={styles.introOverlay}
+  aria-hidden="true"
+>
+  <div
+    ref={introWaterRef}
+    className={styles.introWater}
+  />
+</div>
+
+<div
+  className={styles.introParticles}
+  aria-hidden="true"
+>
+  {Array.from({ length: 8 }).map((_, index) => (
+    <span
+      key={index}
+      ref={(element) => {
+        introParticlesRef.current[index] = element
+      }}
+      className={styles.introParticle}
+    />
+  ))}
+</div>
 
         {/* Texto de la primera escena */}
         <div
-          ref={scene1ContentRef}
-          className={styles.scene1Content}
+          ref={introTextRef}
+          className={styles.introText}
         >
-          <span className={styles.scene1Eyebrow}>
+          <span className={styles.introEyebrow}>
             INDEPENDENT CREATIVE STUDIO
           </span>
         
-          <h2 className={styles.scene1Title}>
+          <h2 className={styles.introTitle}>
             Design with a
             <br />
             sense of freedom
           </h2>
         
-          <p className={styles.scene1Description}>
+          <p className={styles.introDescription}>
             Brand identity, digital design and visual storytelling
           </p>
         
-          <a href="#contact" className={styles.scene1Link}>
+          <a href="#contact" className={styles.introLink}>
             LET'S TALK <span aria-hidden="true">↗</span>
           </a>
         </div>
