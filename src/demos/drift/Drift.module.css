@@ -187,7 +187,6 @@
 /* TERCERA ESCENA: SERVICIOS */
 
 .servicesScene {
-  z-index: 3;
   position: absolute;
   inset: 0;
   z-index: 2;
@@ -198,11 +197,26 @@
   color: #171717;
 }
 
+.servicesHeaderOverlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  padding: clamp(28px, 5vw, 80px);
+  pointer-events: none;
+  will-change: transform, opacity;
+}
+
 .servicesHeader {
   display: flex;
   justify-content: space-between;
   align-items: flex-end;
   gap: 20px;
+  margin-bottom: 0;
+}
+
+.servicesHeaderSpacer {
+  flex: 0 0 auto;
+  height: calc(clamp(2.2rem, 5vw, 5rem) * 0.95);
   margin-bottom: clamp(25px, 4vw, 55px);
 }
 
@@ -230,9 +244,19 @@
   overflow: visible;
 }
 
+.serviceCardReveal {
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  will-change: transform, opacity;
+}
+
 .serviceCard {
   position: relative;
   display: flex;
+  width: 100%;
+  height: 100%;
   flex-direction: column;
   justify-content: space-between;
   min-width: 0;

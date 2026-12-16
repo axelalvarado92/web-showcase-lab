@@ -53,6 +53,8 @@ function Drift() {
   const sceneContentRef = useRef(null)
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
+  const servicesHeaderRef = useRef(null)
+  const serviceCardsRef = useRef([])
   const scene1ContentRef = useRef(null)
   const muralSceneRef = useRef(null)
   const muralImageRef = useRef(null)
@@ -61,7 +63,7 @@ function Drift() {
   const processSceneRef = useRef(null)
   const processTitleRef = useRef(null)
   const processBarsRef = useRef([])
-  const processDescriptionsRef = useRef([])  
+  const processDescriptionsRef = useRef([]) 
 
   const [activeService, setActiveService] = useState(null)
   const processSteps = [
@@ -137,6 +139,16 @@ function Drift() {
 
       gsap.set(nextSceneRef.current, {
         xPercent: 100,
+      })
+
+      gsap.set(servicesHeaderRef.current, {
+        y: 200,
+        autoAlpha: 0,
+      })
+      
+      gsap.set(serviceCardsRef.current, {
+        y: 200,
+        autoAlpha: 0,
       })
 
       gsap.set(servicesSceneRef.current, {
@@ -291,7 +303,33 @@ function Drift() {
         2.8
       )
 
+      // ESCENA 3: entrada progresiva del contenido.
+      timeline.to(
+        servicesHeaderRef.current,
+        {
+          y: 0,
+          autoAlpha: 1,
+          ease: 'none',
+          duration: 0.8,
+        },
+        3.7
+      )
+      
+      timeline.to(
+        serviceCardsRef.current,
+        {
+          y: 0,
+          autoAlpha: 1,
+          ease: 'none',
+          duration: 0.8,
+          stagger: 0.45,
+        },
+        4.1
+      )
+
       // ESCENA 3 → 4: desplazamiento vertical continuo.
+
+      // Servicios y encabezado salen juntos.
       timeline.to(
         servicesSceneRef.current,
         {
@@ -299,9 +337,20 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        4.6
+        6.6
       )
       
+      timeline.to(
+        servicesHeaderRef.current,
+        {
+          yPercent: -100,
+          ease: 'none',
+          duration: 1.4,
+        },
+        6.6
+      )
+      
+      // El mural entra exactamente al mismo tiempo.
       timeline.to(
         muralSceneRef.current,
         {
@@ -309,7 +358,7 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        4.6
+        6.6
       )
       
       // Revelado de la imagen desde abajo hacia arriba.
@@ -320,7 +369,7 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        4.6
+        7.1
       )
 
       // Las líneas editoriales se dibujan progresivamente.
@@ -331,7 +380,7 @@ function Drift() {
           ease: 'none',
           duration: 1,
         },
-        5.4
+        7.6
       )
       
       timeline.to(
@@ -341,7 +390,7 @@ function Drift() {
           ease: 'none',
           duration: 1,
         },
-        5.5
+        8
       )
 
       // ESCENA 4 → 5: salida del mural y entrada del proceso.
@@ -354,7 +403,7 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        6.5
+        9.5
       )
       
       timeline.to(
@@ -364,7 +413,7 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        6.5
+        9.5
       )
       
       // La imagen desaparece desde abajo hacia arriba.
@@ -375,7 +424,7 @@ function Drift() {
           ease: 'none',
           duration: 1.4,
         },
-        6.5
+        9.5
       )
 
       // ESCENA 5: aparición del título.
@@ -387,7 +436,7 @@ function Drift() {
           ease: 'none',
           duration: 0.5,
         },
-        7.3
+        10.3
       )
       
       // Las cuatro etapas aparecen en orden.
@@ -399,7 +448,7 @@ function Drift() {
           duration: 0.55,
           stagger: 0.3,
         },
-        8.3
+        10.6
       )
       
       // Las descripciones aparecen de arriba hacia abajo,
@@ -412,7 +461,7 @@ function Drift() {
           duration: 0.55,
           stagger: 0.3,
         },
-        9.65
+        11.5
       )
     }, section)
 
@@ -535,78 +584,101 @@ function Drift() {
             </div>
           </div>
         </div>
-
-        {/* Tercera escena: servicios */}
+  
+        {/* Encabezado superpuesto de servicios */}
         <div
-            ref={servicesSceneRef}
-            className={styles.servicesScene}
-          >
+          ref={servicesHeaderRef}
+          className={styles.servicesHeaderOverlay}
+        >
           <header className={styles.servicesHeader}>
             <h2>Nuestros servicios</h2>
             <span>WHAT WE DO — 01/04</span>
           </header>
+        </div>
+
+        {/* Tercera escena: servicios */}
+        <div
+          ref={servicesSceneRef}
+          className={styles.servicesScene}
+        >
+          {/* Reserva el espacio del encabezado superpuesto */}
+          <div
+            className={styles.servicesHeaderSpacer}
+            aria-hidden="true"
+          />
 
           <div className={styles.servicesGrid}>
-            {services.map((service) => {
+            {services.map((service, index) => {
               const isActive = activeService === service.id
 
               return (
-                <button
+                <div
                   key={service.id}
-                  type="button"
-                  className={`${styles.serviceCard} ${
-                    isActive ? styles.serviceCardActive : ''
-                  }`}
-                  style={{
-                    '--card-color': service.color,
-                    '--card-text-color': service.textColor,
+                  ref={(element) => {
+                    serviceCardsRef.current[index] = element
                   }}
-                  aria-pressed={isActive}
-                  onPointerEnter={(event) =>
-                    handleServicePointerEnter(service, event)
-                  }
-                  onPointerLeave={handleServicePointerLeave}
-                  onFocus={() => setActiveService(service.id)}
-                  onBlur={() => setActiveService(null)}
-                  onClick={() => handleServiceClick(service.id)}
+                  className={styles.serviceCardReveal}
                 >
-                  {service.type === 'image' ? (
-                    <img
-                      className={styles.serviceMedia}
-                      src={service.src}
-                      alt=""
-                      loading="lazy"
+                  <button
+                    type="button"
+                    className={`${styles.serviceCard} ${
+                      isActive ? styles.serviceCardActive : ''
+                    }`}
+                    style={{
+                      '--card-color': service.color,
+                      '--card-text-color': service.textColor,
+                    }}
+                    aria-pressed={isActive}
+                    onPointerEnter={(event) =>
+                      handleServicePointerEnter(service, event)
+                    }
+                    onPointerLeave={handleServicePointerLeave}
+                    onFocus={() => setActiveService(service.id)}
+                    onBlur={() => setActiveService(null)}
+                    onClick={() => handleServiceClick(service.id)}
+                  >
+                    {service.type === 'image' ? (
+                      <img
+                        className={styles.serviceMedia}
+                        src={service.src}
+                        alt=""
+                        loading="lazy"
+                        aria-hidden="true"
+                      />
+                    ) : (
+                      <video
+                        ref={motionVideoRef}
+                        className={styles.serviceMedia}
+                        src={service.src}
+                        muted
+                        loop
+                        playsInline
+                        preload="metadata"
+                        aria-hidden="true"
+                      />
+                    )}
+
+                    <span className={styles.serviceNumber}>
+                      {service.number}
+                    </span>
+
+                    <span className={styles.serviceName}>
+                      {service.name}
+                    </span>
+
+                    <span
+                      className={styles.serviceArrow}
                       aria-hidden="true"
-                    />
-                  ) : (
-                    <video
-                      ref={motionVideoRef}
-                      className={styles.serviceMedia}
-                      src={service.src}
-                      muted
-                      loop
-                      playsInline
-                      preload="metadata"
-                      aria-hidden="true"
-                    />
-                  )}
-
-                  <span className={styles.serviceNumber}>
-                    {service.number}
-                  </span>
-
-                  <span className={styles.serviceName}>
-                    {service.name}
-                  </span>
-
-                  <span className={styles.serviceArrow} aria-hidden="true">
-                    ↗
-                  </span>
-                </button>
+                    >
+                      ↗
+                    </span>
+                  </button>
+                </div>
               )
             })}
           </div>
         </div>
+
         {/* Cuarta escena: mural */}
         <div
           ref={muralSceneRef}
