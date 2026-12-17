@@ -116,6 +116,7 @@
   width: 120%;
   height: 100%;
   z-index: 5;
+  clip-path: polygon(16.6667% 0, 100% 0, 100% 100%, 0 100%);
   background: #e9e2d5;
   will-change: transform;
 }
@@ -125,53 +126,46 @@
   height: 100%;
   margin-left: 16.6667%;
   padding: clamp(30px, 6vw, 100px);
-  display: grid;
-  grid-template-columns: 1fr 0.75fr;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
   align-items: center;
-  gap: clamp(30px, 6vw, 100px);
+  gap: 32px;
+  text-align: center;
   will-change: transform, opacity;
 }
 
-.sceneTitle h1 {
+.aboutTitle {
   margin: 0;
-  font-size: clamp(3.5rem, 8.5vw, 10rem);
-  line-height: 0.82;
-  letter-spacing: -0.075em;
-  font-weight: 800;
-}
-
-.sceneDescription {
-  max-width: 460px;
-  justify-self: end;
-}
-
-.sceneDescription p {
-  margin: 0 0 35px;
-  font-size: clamp(1rem, 1.5vw, 1.35rem);
-  line-height: 1.5;
-}
-
-.portfolioLink {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid currentColor;
-  color: inherit;
-  text-decoration: none;
-  text-transform: uppercase;
   font-size: 0.85rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.aboutText {
+  margin: 0;
+  max-width: 1100px;
+  font-size: clamp(1.5rem, min(3.8vw, 6.5vh), 4rem);
+  line-height: 1.15;
+  letter-spacing: -0.035em;
   font-weight: 700;
-  letter-spacing: 0.04em;
-  transition: opacity 0.25s ease;
 }
 
-.portfolioLink:hover {
-  opacity: 0.55;
+.word {
+  display: inline-block;
+  white-space: nowrap;
 }
 
-.portfolioLink span {
-  font-size: 1.2rem;
+.char {
+  display: inline-block;
+}
+
+.srOnly {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
 }
 
 /* TERCERA ESCENA: SERVICIOS */

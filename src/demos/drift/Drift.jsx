@@ -3,6 +3,7 @@ import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { createIntroWave } from './introWave'
 import styles from './Drift.module.css'
+import Header from './Header'
 
 gsap.registerPlugin(ScrollTrigger)
 
@@ -44,6 +45,9 @@ const services = [
     src: '/demos/drift/videos/motion-graphics.mp4',
   },
 ]
+
+const aboutText =
+  'Creemos que el trabajo creativo requiere un enfoque. Por eso dedicamos a cada proyecto toda nuestra atención. Creamos marcas desde cero o llevamos las existentes al siguiente nivel.'
 
 function Drift() {
   const sectionRef = useRef(null)
@@ -284,7 +288,7 @@ function Drift() {
         scrollTrigger: {
           trigger: section,
           start: 'top top',
-          end: '+=1120%',
+          end: '+=1430%',
           scrub: 1,
           pin: true,
           anticipatePin: 1,
@@ -510,6 +514,31 @@ function Drift() {
         },
         11.5
       )
+
+      // Hace lugar en el scroll: atrasa todo lo que viene después
+      timeline.shiftChildren(3.6, true, 2.4)
+      
+      const chars = sceneContentRef.current.querySelectorAll('[data-char]')
+      const WAVE = 8 // letras afectadas a cada lado
+      
+      const toActive = gsap.utils.interpolate('#f9a87f', '#ff5500')
+      const fromActive = gsap.utils.interpolate('#171717', '#ff5500')
+      
+      const sweep = { p: 0 }
+      const paint = () => {
+        const head = -WAVE + sweep.p * (chars.length - 1 + WAVE * 2)
+      
+        chars.forEach((char, i) => {
+          const distance = i - head
+          const k = Math.max(0, 1 - Math.abs(distance) / WAVE)
+      
+          char.style.color = distance > 0 ? toActive(k) : fromActive(k)
+          char.style.transform = `translateY(${-0.06 * k}em) scale(${1 + 0.18 * k})`
+        })
+      }
+      
+      paint()
+      timeline.to(sweep, { p: 1, duration: 3.9, ease: 'none', onUpdate: paint }, 2.2)
     }, section)
 
     return () => context.revert()
@@ -542,6 +571,7 @@ function Drift() {
 
   return (
     <main className={styles.page}>
+      <Header ready={introComplete} />
       <section
         ref={sectionRef}
         className={styles.hero}
@@ -603,40 +633,24 @@ function Drift() {
         </div>
 
         {/* Segunda escena: telón editorial */}
-        <div
-          ref={nextSceneRef}
-          className={styles.nextScene}
-        >
-          <div
-            ref={sceneContentRef}
-            className={styles.sceneContent}
-          >
-            <div className={styles.sceneTitle}>
-              <h1>
-                WE MAKE
-                <br />
-                DIGITAL
-                <br />
-                MATTER.
-              </h1>
-            </div>
-
-            <div className={styles.sceneDescription}>
-              <p>
-                Somos un estudio creativo digital. Diseñamos
-                experiencias, construimos plataformas y desarrollamos
-                identidades para marcas que buscan expresarse de otra
-                manera.
-              </p>
-
-              <a
-                href="#portfolio"
-                className={styles.portfolioLink}
-              >
-                Ver nuestro trabajo
-                <span aria-hidden="true">↗</span>
-              </a>
-            </div>
+        <div ref={nextSceneRef} className={styles.nextScene}>
+          <div ref={sceneContentRef} className={styles.sceneContent}>
+            <h2 className={styles.aboutTitle}>Sobre nosotros</h2>
+        
+            <p className={styles.aboutText}>
+              <span className={styles.srOnly}>{aboutText}</span>
+              <span aria-hidden="true">
+                {aboutText.split(' ').map((word, i) => (
+                  <span key={i}>
+                    <span className={styles.word}>
+                      {[...word].map((char, j) => (
+                        <span key={j} data-char className={styles.char}>{char}</span>
+                      ))}
+                    </span>{' '}
+                  </span>
+                ))}
+              </span>
+            </p>
           </div>
         </div>
   
