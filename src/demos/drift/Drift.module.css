@@ -26,94 +26,13 @@
 
 /* PRESENTACIÓN INICIAL DRIFT */
 
-.introOverlay {
+.introCanvas {
   position: absolute;
   inset: 0;
   z-index: 2;
-  background: #439a91;
-  will-change: opacity;
-}
-
-.introWater {
-  position: absolute;
-  inset: -20%;
-  opacity: 0.55;
-  background:
-    radial-gradient(
-      ellipse at 20% 35%,
-      rgba(255, 255, 255, 0.24),
-      transparent 35%
-    ),
-    radial-gradient(
-      ellipse at 65% 65%,
-      rgba(255, 255, 255, 0.18),
-      transparent 40%
-    ),
-    radial-gradient(
-      ellipse at 85% 20%,
-      rgba(20, 80, 85, 0.18),
-      transparent 35%
-    );
-  filter: blur(22px);
-  will-change: transform, opacity;
-}
-
-.introParticles {
-  position: absolute;
-  inset: 0;
-  z-index: 3;
-  overflow: hidden;
+  width: 100%;
+  height: 100%;
   pointer-events: none;
-}
-
-.introParticle {
-  position: absolute;
-  left: -5%;
-  width: clamp(5px, 0.7vw, 10px);
-  height: clamp(5px, 0.7vw, 10px);
-  border-radius: 50%;
-  background: rgba(255, 255, 255, 0.8);
-  box-shadow: 0 0 14px rgba(255, 255, 255, 0.3);
-}
-
-.introParticle:nth-child(1) {
-  top: 18%;
-}
-
-.introParticle:nth-child(2) {
-  top: 32%;
-  width: 5px;
-  height: 5px;
-}
-
-.introParticle:nth-child(3) {
-  top: 47%;
-}
-
-.introParticle:nth-child(4) {
-  top: 63%;
-  width: 6px;
-  height: 6px;
-}
-
-.introParticle:nth-child(5) {
-  top: 76%;
-}
-
-.introParticle:nth-child(6) {
-  top: 25%;
-  width: 4px;
-  height: 4px;
-}
-
-.introParticle:nth-child(7) {
-  top: 55%;
-  width: 5px;
-  height: 5px;
-}
-
-.introParticle:nth-child(8) {
-  top: 85%;
 }
 
 .introText {
@@ -840,4 +759,3 @@
     clip-path: none;
   }
 }
-

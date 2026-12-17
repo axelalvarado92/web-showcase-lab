@@ -1,7 +1,7 @@
-
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { gsap } from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
+import { createIntroWave } from './introWave'
 import styles from './Drift.module.css'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -49,8 +49,6 @@ function Drift() {
   const sectionRef = useRef(null)
   const nextSceneRef = useRef(null)
   const introOverlayRef = useRef(null)
-  const introWaterRef = useRef(null)
-  const introParticlesRef = useRef([])
   const introTextRef = useRef(null)
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
@@ -104,122 +102,61 @@ function Drift() {
   ]
 
   useLayoutEffect(() => {
+    const canvas = introOverlayRef.current
     const prefersReducedMotion = window.matchMedia(
       '(prefers-reduced-motion: reduce)'
     ).matches
-  
-    if (prefersReducedMotion) {
-      gsap.set(introOverlayRef.current, {
-        autoAlpha: 1,
-      })
-  
-      gsap.set(introTextRef.current, {
-        autoAlpha: 1,
-        y: 0,
-      })
-  
+    const wave = prefersReducedMotion ? null : createIntroWave(canvas)
+
+    if (!wave) {
+      gsap.set(canvas, { autoAlpha: 0 })
       setIntroComplete(true)
       return
     }
-  
+
     const html = document.documentElement
     const body = document.body
-  
     const previousHtmlOverflow = html.style.overflow
     const previousBodyOverflow = body.style.overflow
-  
+
     const unlockScroll = () => {
       html.style.overflow = previousHtmlOverflow
       body.style.overflow = previousBodyOverflow
     }
-  
+
     html.style.overflow = 'hidden'
     body.style.overflow = 'hidden'
-  
+
+    const state = { progress: 0 }
+    let timeline
+    const draw = () => wave.render(state.progress, timeline.time())
+
     const context = gsap.context(() => {
-  
-      gsap.set(introOverlayRef.current, {
-        autoAlpha: 1,
-      })
-  
-      gsap.set(introWaterRef.current, {
-        xPercent: -5,
-        scale: 1,
-        autoAlpha: 0.55,
-      })
-  
-      gsap.set(introParticlesRef.current, {
-        x: '-12vw',
-        autoAlpha: 0,
-        scale: 0.65,
-      })
-  
+      gsap.set(canvas, { autoAlpha: 1 })
       gsap.set(introTextRef.current, {
         y: 24,
         autoAlpha: 0,
         filter: 'blur(10px)',
       })
-  
-      const introTimeline = gsap.timeline({
+
+      timeline = gsap.timeline({
+        onUpdate: draw,
         onComplete: () => {
+          gsap.set(canvas, { autoAlpha: 0 })
           unlockScroll()
           setIntroComplete(true)
         },
       })
-  
-      // La textura acuática se desplaza suavemente.
-      introTimeline.to(
-        introWaterRef.current,
-        {
-          xPercent: 10,
-          yPercent: -3,
-          scale: 1.12,
-          autoAlpha: 0.75,
-          duration: 2.7,
-          ease: 'sine.inOut',
-        },
-        0.3
+
+      // El frente de agua barre el fondo verde y revela el video.
+      timeline.to(
+        state,
+        { progress: 1, duration: 3.6, ease: 'sine.inOut' },
+        0.4
       )
-  
-      // Las partículas atraviesan la pantalla impulsadas por el viento.
-      introTimeline.to(
-        introParticlesRef.current,
-        {
-          x: '112vw',
-          y: (index) => [-24, 12, -10, 20, -18, 8, -14, 16][index],
-          autoAlpha: 0.6,
-          scale: 1,
-          duration: 2.4,
-          stagger: 0.12,
-          ease: 'power1.out',
-        },
-        0.5
-      )
-  
-      // Desaparece el fondo verde y se revela el video.
-      introTimeline.to(
-        introOverlayRef.current,
-        {
-          autoAlpha: 0,
-          duration: 1.6,
-          ease: 'power2.inOut',
-        },
-        1.5
-      )
-  
-      // Las partículas desaparecen al finalizar la transición.
-      introTimeline.to(
-        introParticlesRef.current,
-        {
-          autoAlpha: 0,
-          duration: 0.5,
-          ease: 'power1.out',
-        },
-        2.8
-      )
-  
-      // El texto aparece cuando el video ya está revelado.
-      introTimeline.to(
+
+      // El texto aparece cuando la ola ya casi termino de pasar.
+      timeline.to(
         introTextRef.current,
         {
           y: 0,
@@ -228,15 +165,18 @@ function Drift() {
           duration: 0.8,
           ease: 'power3.out',
         },
-        3.2
+        3.6
       )
     }, sectionRef)
-  
+
+    draw()
+
     return () => {
       unlockScroll()
       context.revert()
+      wave.destroy()
     }
-    }, [])
+  }, [])
 
   // Controla la reproducción del video de Motion Graphics.
   useEffect(() => {
@@ -557,6 +497,7 @@ function Drift() {
     return () => context.revert()
   }, [])
 
+  // Recalcula las medidas cuando se desbloquea el scroll.
   useEffect(() => {
     if (introComplete) ScrollTrigger.refresh()
   }, [introComplete])
@@ -605,31 +546,11 @@ function Drift() {
 
         {/* Presentación inicial DRIFT */}
 
-<div
-  ref={introOverlayRef}
-  className={styles.introOverlay}
-  aria-hidden="true"
->
-  <div
-    ref={introWaterRef}
-    className={styles.introWater}
-  />
-</div>
-
-<div
-  className={styles.introParticles}
-  aria-hidden="true"
->
-  {Array.from({ length: 8 }).map((_, index) => (
-    <span
-      key={index}
-      ref={(element) => {
-        introParticlesRef.current[index] = element
-      }}
-      className={styles.introParticle}
-    />
-  ))}
-</div>
+        <canvas
+          ref={introOverlayRef}
+          className={styles.introCanvas}
+          aria-hidden="true"
+        />
 
         {/* Texto de la primera escena */}
         <div
