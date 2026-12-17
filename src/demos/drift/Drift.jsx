@@ -50,6 +50,8 @@ function Drift() {
   const nextSceneRef = useRef(null)
   const introOverlayRef = useRef(null)
   const introTextRef = useRef(null)
+  const introLogoRef = useRef(null)
+  const introLogoImgRef = useRef(null)
   const motionVideoRef = useRef(null)
   const servicesSceneRef = useRef(null)
   const servicesHeaderRef = useRef(null)
@@ -148,24 +150,40 @@ function Drift() {
         },
       })
 
-      // El frente de agua barre el fondo verde y revela el video.
-      timeline.to(
-        state,
-        { progress: 1, duration: 3.6, ease: 'sine.inOut' },
-        0.4
+      // 1. El logo se llena como una marea
+      gsap.set(introLogoRef.current, {
+        autoAlpha: 1,
+        clipPath: 'inset(0% 0% 0% 0%)',
+      })
+      
+      timeline.fromTo(
+        introLogoImgRef.current,
+        { maskPosition: '0% 0%' },
+        { maskPosition: '200% 100%', duration: 1.6, ease: 'power1.inOut' },
+        0.2
       )
-
-      // El texto aparece cuando la ola ya casi termino de pasar.
+      
+      // 2. La ola revela el video
+      timeline.to(state, { progress: 1, duration: 3.6, ease: 'sine.inOut' }, 1.8)
+      
+      // 3. La ola se lleva el logo
+      timeline.to(
+        introLogoRef.current,
+        {
+          clipPath: 'inset(0% 100% 0% 0%)',
+          x: -60,
+          filter: 'blur(8px)',
+          duration: 1.1,
+          ease: 'none',
+        },
+        3
+      )
+      
+      // 4. Aparece el texto
       timeline.to(
         introTextRef.current,
-        {
-          y: 0,
-          autoAlpha: 1,
-          filter: 'blur(0px)',
-          duration: 0.8,
-          ease: 'power3.out',
-        },
-        3.6
+        { y: 0, autoAlpha: 1, filter: 'blur(0px)', duration: 0.8, ease: 'power3.out' },
+        5
       )
     }, sectionRef)
 
@@ -551,6 +569,14 @@ function Drift() {
           className={styles.introCanvas}
           aria-hidden="true"
         />
+
+        <div ref={introLogoRef} className={styles.introLogo} aria-hidden="true">
+          <img
+            ref={introLogoImgRef}
+            src="/demos/drift/images/logo-transparent.png"
+            alt=""
+          />
+        </div>
 
         {/* Texto de la primera escena */}
         <div

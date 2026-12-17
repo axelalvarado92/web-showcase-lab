@@ -35,6 +35,24 @@
   pointer-events: none;
 }
 
+.introLogo {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  display: grid;
+  place-items: center;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.introLogo img {
+  width: clamp(220px, 40vw, 620px);
+  height: auto;
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 220' preserveAspectRatio='none'%3E%3Cpath d='M0 110Q25 100 50 110T100 110V220H0Z'/%3E%3C/svg%3E");
+  mask-size: 50% 220%;
+  mask-repeat: repeat-x;
+}
+
 .introText {
   position: absolute;
   z-index: 1;
